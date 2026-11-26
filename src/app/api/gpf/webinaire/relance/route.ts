@@ -8,6 +8,7 @@ import { getBrevoTransactionalConfig, sendBrevoTransactionalEmail } from "@/lib/
 import { WEBINAR_PER_SESSIONS, getWebinarPerUnsubscribeUrl, type WebinarPerSession } from "@/lib/webinarPerConfig";
 import { buildEmailRelance, RELANCE_CALENDRIER, type CampagneRelance } from "@/lib/relanceRdv";
 import { isSupabaseConfigured, supabaseAdmin } from "@/lib/supabase";
+import { ingererLead } from "@/lib/gpf/leads";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -49,7 +50,7 @@ const baseUrl = () => (process.env.NEXT_PUBLIC_BASE_URL || "https://gp-finances.
 const emailsAvecRendezVous = async () => {
   const set = new Set<string>();
   if (!isSupabaseConfigured) return set;
-  const { data: rdv } = await supabaseAdmin.from("gpf_appointments").select("client_id").eq("source", "calendly").gte("created_at", "2026-09-17").is("deleted_at", null);
+  const { data: rdv } = await supabaseAdmin.from("gpf_appointments").select("client_id").neq("statut", "annule").gte("created_at", "2026-09-17").is("deleted_at", null);
   const ids = [...new Set((rdv ?? []).map((r) => r.client_id).filter(Boolean))] as string[];
   for (let i = 0; i < ids.length; i += 200) {
     const { data } = await supabaseAdmin.from("gpf_clients").select("email").in("id", ids.slice(i, i + 200));
@@ -139,11 +140,11 @@ type TypeClic = "calendly" | "replay" | "temoignage" | "desinscription" | "autre
 const typeClic = (link = ""): TypeClic =>
   /calendly/.test(link) ? "calendly" : /unsubscribe|desinscri/.test(link) ? "desinscription" : /shorts/.test(link) ? "temoignage" : /youtu/.test(link) ? "replay" : "autre";
 
-/** Rendez-vous Calendly pris depuis le début de la relance : e-mail → date de réservation. */
+/** Rendez-vous (Calendly ou saisis à la main) pris depuis le début de la relance : e-mail → date de réservation. */
 const rendezVousDepuis = async (depuis: string) => {
   const map = new Map<string, string>();
   if (!isSupabaseConfigured) return map;
-  const { data: rdv } = await supabaseAdmin.from("gpf_appointments").select("client_id, created_at, debut").eq("source", "calendly").gte("created_at", depuis).is("deleted_at", null);
+  const { data: rdv } = await supabaseAdmin.from("gpf_appointments").select("client_id, created_at, debut").neq("statut", "annule").gte("created_at", depuis).is("deleted_at", null);
   const parClient = new Map<string, { created_at: string; debut: string }>();
   (rdv ?? []).forEach((r) => r.client_id && parClient.set(String(r.client_id), { created_at: String(r.created_at), debut: String(r.debut) }));
   const ids = [...parClient.keys()];
@@ -317,4 +318,32 @@ export async function GET(request: NextRequest) {
     bilans.push(bilan);
   }
   return NextResponse.json({ ok: true, aBlanc: !envoyer, bilans });
+}
+
+/** « Rendez-vous pris » depuis la page Relance : le contact est créé ou retrouvé dans le CRM et le rendez-vous ajouté à l'agenda.
+ *  Il sort alors de la relance et compte comme rendez-vous dans le suivi. (Les réservations Calendly n'arrivent pas automatiquement dans le CRM.) */
+export async function POST(request: NextRequest) {
+  const url = new URL(request.url);
+  if (!jetonValide(url.searchParams.get("jeton")) && !(await hasValidGpfSession())) return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
+  if (!isSupabaseConfigured) return NextResponse.json({ ok: false, error: "base_non_configuree" }, { status: 503 });
+  const b = (await request.json().catch(() => ({}))) as { email?: string; nom?: string; telephone?: string; debut?: string; campagne?: string };
+  const email = String(b.email ?? "").trim().toLowerCase();
+  const debut = b.debut ? new Date(b.debut) : null;
+  if (!/^[^@\s]+@[^@\s]+$/.test(email) || !debut || Number.isNaN(debut.getTime())) return NextResponse.json({ ok: false, error: "email_ou_date_invalide" }, { status: 400 });
+  const ref = `relance:${email}:${debut.toISOString()}`;
+  const { data: deja } = await supabaseAdmin.from("gpf_appointments").select("id").eq("source", "manuel").eq("source_ref", ref).limit(1);
+  if (deja?.length) return NextResponse.json({ ok: true, deja: true });
+  const lead = await ingererLead({ source: "Relance webinaire", sourceRef: `relance-rdv:${email}`, prenom: b.nom ?? null, nom: null, email, telephone: b.telephone || null, produit: "PER" }, { silencieux: true, sansTache: true });
+  if (!lead.ok || !lead.client_id) return NextResponse.json({ ok: false, error: lead.error ?? "contact" }, { status: 400 });
+  const { error } = await supabaseAdmin.from("gpf_appointments").insert({
+    client_id: lead.client_id,
+    titre: `Étude PER (Calendly, relance webinaire${b.campagne === "avocats" ? " avocats" : ""})`,
+    debut: debut.toISOString(),
+    duree_min: 30,
+    source: "manuel",
+    source_ref: ref
+  });
+  if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
+  await supabaseAdmin.from("gpf_clients").update({ score: "chaud" }).eq("id", lead.client_id).eq("score_manuel", false);
+  return NextResponse.json({ ok: true, client_id: lead.client_id });
 }

@@ -16,13 +16,45 @@ const date = (d: string | null) => (d ? new Date(d).toLocaleString("fr-FR", { ti
 const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)} %` : "—");
 const clics = (k: Contact) => (k.clics.length ? k.clics.map((c) => `${LIBELLE_CLIC[c.type]} (e-mail ${c.mail})`).join(", ") : "—");
 
+
+/** Bouton « Rendez-vous pris » : les réservations Calendly n'arrivent pas automatiquement dans le CRM. */
+function MarquerRdv({ k, campagne, onFait }: { k: Contact; campagne: string; onFait: () => void }) {
+  const [ouvert, setOuvert] = useState(false);
+  const [debut, setDebut] = useState("");
+  const [etat, setEtat] = useState<"" | "envoi" | "erreur">("");
+  if (!ouvert)
+    return (
+      <button className="text-xs underline text-[var(--gpf-muted)] whitespace-nowrap" onClick={() => setOuvert(true)}>
+        Rendez-vous pris
+      </button>
+    );
+  return (
+    <span className="flex items-center gap-2">
+      <input type="datetime-local" value={debut} onChange={(e) => setDebut(e.target.value)} className="text-xs border border-[var(--gpf-border)] rounded px-1 py-0.5 bg-transparent" aria-label="Date et heure du rendez-vous" />
+      <button
+        className="text-xs font-semibold underline"
+        disabled={!debut || etat === "envoi"}
+        onClick={async () => {
+          setEtat("envoi");
+          const r = await fetch("/api/gpf/webinaire/relance", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: k.email, nom: k.nom, telephone: k.telephone, debut: new Date(debut).toISOString(), campagne }) }).catch(() => null);
+          if (r?.ok) onFait();
+          else setEtat("erreur");
+        }}
+      >
+        {etat === "envoi" ? "…" : "Valider"}
+      </button>
+      {etat === "erreur" ? <span className="text-xs text-[#b3463f]">Échec</span> : null}
+    </span>
+  );
+}
+
 export default function RelancePage() {
   const [data, setData] = useState<Donnees | null>(null);
   const [erreur, setErreur] = useState(false);
   const [onglet, setOnglet] = useState<"public" | "avocats">("public");
   const [vue, setVue] = useState<"rappeler" | "rdv" | "tous">("rappeler");
 
-  useEffect(() => {
+  const charger = () =>
     fetch("/api/gpf/webinaire/relance?suivi=oui", { cache: "no-store" })
       .then(async (r) => {
         if (r.status === 401) return window.location.assign("/gpf/login");
@@ -31,6 +63,8 @@ export default function RelancePage() {
         setData(j);
       })
       .catch(() => setErreur(true));
+  useEffect(() => {
+    charger();
   }, []);
 
   const c = data?.campagnes.find((x) => x.campagne === onglet);
@@ -123,7 +157,7 @@ export default function RelancePage() {
             />
             {vue === "rappeler" ? (
               c.aRappeler.length ? (
-                <Tableau entetes={["Contact", "Téléphone", "Pourquoi", "Clics", "Ouverts", "Dernière activité"]}>
+                <Tableau entetes={["Contact", "Téléphone", "Pourquoi", "Clics", "Ouverts", "Dernière activité", ""]}>
                   {c.aRappeler.map((k) => (
                     <tr key={k.email}>
                       <td className={tdCls}>
@@ -135,6 +169,9 @@ export default function RelancePage() {
                       <td className={tdCls}>{clics(k)}</td>
                       <td className={tdCls}>{k.ouverts.length ? k.ouverts.join(", ") : "—"}</td>
                       <td className={tdCls}>{date(k.derniereActivite)}</td>
+                      <td className={tdCls}>
+                        <MarquerRdv k={k} campagne={onglet} onFait={charger} />
+                      </td>
                     </tr>
                   ))}
                 </Tableau>
@@ -158,10 +195,10 @@ export default function RelancePage() {
                   ))}
                 </Tableau>
               ) : (
-                <Vide>Aucun rendez-vous pris depuis le début de la relance pour le moment.</Vide>
+                <Vide>Aucun rendez-vous enregistré pour le moment. Les réservations Calendly n&apos;arrivent pas automatiquement : utilisez « Rendez-vous pris » sur la ligne du contact.</Vide>
               )
             ) : (
-              <Tableau entetes={["Contact", "Reçus", "Ouverts", "Clics", "Statut"]}>
+              <Tableau entetes={["Contact", "Reçus", "Ouverts", "Clics", "Statut", ""]}>
                 {c.contacts.map((k) => (
                   <tr key={k.email}>
                     <td className={tdCls}>
@@ -172,6 +209,7 @@ export default function RelancePage() {
                     <td className={tdCls}>{k.ouverts.join(", ") || "—"}</td>
                     <td className={tdCls}>{clics(k)}</td>
                     <td className={tdCls}>{k.rendezVous ? "✅ Rendez-vous" : k.echec ? "Non distribué" : k.desinscrit ? "Désinscrit" : "En cours"}</td>
+                    <td className={tdCls}>{k.rendezVous ? null : <MarquerRdv k={k} campagne={onglet} onFait={charger} />}</td>
                   </tr>
                 ))}
               </Tableau>
