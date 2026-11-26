@@ -181,6 +181,7 @@ const suiviDetaille = async (apiKey: string, campagnes: CampagneRelance[]) => {
       });
       for (const e of ev as { email: string; event: string; link?: string; date?: string }[]) {
         const email = e.email.toLowerCase();
+        if (/perbost/.test(email) || /perbost/i.test(fiche.get(email)?.nom ?? "")) continue;
         const f = fiche.get(email);
         const k = contacts.get(email) ?? { email, nom: f ? [f.prenom, f.nom].filter(Boolean).join(" ") : email, telephone: f?.telephone ?? "", recus: [], ouverts: [], clics: [], echec: null, desinscrit: false, derniereActivite: null, rendezVous: null, apresMail: null };
         if (e.event === "requests" && !k.recus.includes(n)) k.recus.push(n);
@@ -258,6 +259,12 @@ export async function GET(request: NextRequest) {
   // Suivi détaillé (page « Relance » du CRM).
   if (url.searchParams.get("suivi") === "oui") {
     if (!cfg) return NextResponse.json({ ok: false, error: "brevo_non_configure" }, { status: 503 });
+    if (url.searchParams.get("diag") === "oui" && isSupabaseConfigured) {
+      const { data: rdv } = await supabaseAdmin.from("gpf_appointments").select("client_id, created_at, debut, source, deleted_at").gte("created_at", DEBUT).order("created_at", { ascending: false });
+      const ids = [...new Set((rdv ?? []).map((r) => r.client_id).filter(Boolean))] as string[];
+      const { data: clients } = ids.length ? await supabaseAdmin.from("gpf_clients").select("id, prenom, nom, email").in("id", ids) : { data: [] };
+      return NextResponse.json({ ok: true, rdv, clients });
+    }
     return NextResponse.json({ ok: true, calendrier: RELANCE_CALENDRIER, campagnes: await suiviDetaille(cfg.apiKey, campagnes) });
   }
 
