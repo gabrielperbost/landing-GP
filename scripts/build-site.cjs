@@ -165,6 +165,13 @@ for (const [name, route] of Object.entries(ROUTES)) {
     return `${attr}="/site/${value}"`;
   });
 
+  // Maillage interne : pages produit -> guides Conseils du même sujet (6 plus récents), avant le bloc final.
+  if (CAT_NAME[name] && ARTICLES.some(a => a.service === name)) {
+    const guides = ARTICLES.filter(a => a.service === name).sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || ''))).slice(0, 6);
+    const bloc = `<section class="section product-guides" id="guides"><div class="container"><div class="section-heading"><p class="eyebrow"><span></span>Pour aller plus loin</p><h2>Nos guides : ${CAT_NAME[name].toLowerCase() === 'per' ? 'PER' : CAT_NAME[name].toLowerCase()}</h2></div><div class="guide-grid">${guides.map(a => `<a class="guide-card" href="/conseils/${a.slug}"><span class="small-caps">${a.readMinutes ? a.readMinutes + ' min de lecture' : 'Guide'}</span><strong>${a.title}</strong><span class="text-link">Lire le guide →</span></a>`).join('')}</div><p class="conseils-more"><a class="button button-outline" href="/conseils#${name}">Tous nos conseils →</a></p></div></section>`;
+    if (html.includes('<section class="final-section">')) html = html.replace('<section class="final-section">', bloc + '<section class="final-section">');
+    else errors.push(`${name}: bloc final introuvable pour les guides`);
+  }
   if (name === 'assurance-emprunteur') html = html.replace('<p class="eyebrow"><span></span>Assurance emprunteur</p>', '<p class="eyebrow"><span></span>Assurance de prêt · Assurance emprunteur</p>');
   // titre et description optimisés
   if (SEO[name]) {
@@ -698,6 +705,29 @@ console.log(`Pages locales : 2 pages hubs (Hauts-de-Seine, Paris) + ${CITIES_ALL
 // Pages locales PER et assurance-vie (pilote, 10 villes) : voir scripts/local-epargne.cjs.
 const epargneRoutes = await require('./local-epargne.cjs')({ ROOT, PAGES, ORIGIN, built, esc, nonBreakingName, VILLE_BY_SLUG });
 console.log(`Pages locales épargne : ${epargneRoutes.length} (PER et assurance-vie)`);
+
+// Maillage interne des pages villes : 3 guides du sujet, choisis selon la ville (sélection différente
+// d'une ville à l'autre, stable d'une construction à l'autre), juste avant le bloc final.
+{
+  const hash = s => [...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+  let n = 0;
+  for (const [dir, service] of [['villes', 'assurance-emprunteur'], ['villes-per', 'per'], ['villes-assurance-vie', 'assurance-vie']]) {
+    const pool = ARTICLES.filter(a => a.service === service).sort((a, b) => a.slug.localeCompare(b.slug));
+    if (pool.length < 3 || !fs.existsSync(path.join(PAGES, dir))) continue;
+    for (const file of fs.readdirSync(path.join(PAGES, dir)).filter(f => f.endsWith('.html'))) {
+      const full = path.join(PAGES, dir, file);
+      let html = fs.readFileSync(full, 'utf8');
+      if (html.includes('product-guides') || !html.includes('<section class="final-section">')) continue;
+      const start = hash(file) % pool.length;
+      const picks = [0, 1, 2].map(k => pool[(start + k) % pool.length]).filter((a, i, arr) => arr.indexOf(a) === i);
+      const bloc = `<section class="section product-guides" id="guides"><div class="container"><div class="section-heading"><p class="eyebrow"><span></span>Pour aller plus loin</p><h2>Nos guides</h2></div><div class="guide-grid">${picks.map(a => `<a class="guide-card" href="/conseils/${a.slug}"><span class="small-caps">${a.readMinutes ? a.readMinutes + ' min de lecture' : 'Guide'}</span><strong>${a.title}</strong><span class="text-link">Lire le guide →</span></a>`).join('')}</div></div></section>`;
+      html = html.replace('<section class="final-section">', bloc + '<section class="final-section">');
+      fs.writeFileSync(full, html);
+      n++;
+    }
+  }
+  console.log(`Guides ajoutés aux pages villes : ${n}`);
+}
 
 // avis Google et chiffres : données de la maquette servies telles quelles
 fs.rmSync(TMP, { recursive: true, force: true });
