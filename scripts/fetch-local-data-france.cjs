@@ -54,7 +54,7 @@ async function get(url) {
   }
 }
 
-// Grandes villes hors Île-de-France où GP Finances accompagne des clients (à distance).
+// Grandes villes hors Île-de-France où GP Finances accompagne des clients.
 // Lyon et Marseille : la base DVF est publiée par arrondissement municipal, les ventes sont additionnées.
 const VILLES_FRANCE = {
   lyon: { dep: '69', commune: '69123', insee: ['69381', '69382', '69383', '69384', '69385', '69386', '69387', '69388', '69389'] },

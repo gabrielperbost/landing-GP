@@ -592,27 +592,27 @@ const faqHtml = items => `<div class="local-faq">${items.map(q => {
   });
 }
 
-// Page « partout en France » : accompagnement à distance + grandes villes où le cabinet a des clients
+// Page « partout en France » : accompagnement partout en France + grandes villes où le cabinet a des clients
 // (fiches src/content/villes/ hors 92 et 75 : Lyon, Marseille, Toulouse, Bordeaux, Strasbourg, Chamonix).
 {
   const france = OTHER_STUBS.filter(c => !c.slug.startsWith('paris-'));
   const rows = france.map(c => ({ c, i: INFO.get(c.slug) }));
   const cell = i => i.flats ? `${num(i.flats.medianPerM2)}&nbsp;€` : 'Non publié<sup>*</sup>';
   const table = `<h3 class="local-h3">Les villes où j’accompagne déjà des emprunteurs</h3><p class="local-note">Prix médian d’un appartement au m², d’après les ventes enregistrées en ${YEARS_TEXT} (base DVF). Cliquez sur une ville pour voir le détail.</p><table class="local-table"><thead><tr><th>Ville</th><th>Prix médian au m²</th><th>Habitants</th></tr></thead><tbody>${rows.map(({ c, i }) => `<tr><td>${cityLink(c)}</td><td>${cell(i)}</td><td>${i.population ? num(i.population) : '—'}</td></tr>`).join('')}</tbody></table><p class="local-source"><sup>*</sup> L’Alsace et la Moselle relèvent du livre foncier et ne figurent pas dans la base DVF. Population : INSEE (API Géo).</p>`;
-  const steps = `<h3 class="local-h3">Comment se passe l’accompagnement à distance</h3><ol class="local-steps"><li><strong>Un premier échange</strong> par téléphone ou en visio, au moment qui vous arrange, pour comprendre votre prêt et votre situation.</li><li><strong>Vos documents par e-mail</strong> : offre de prêt, tableau d’amortissement et contrat d’assurance actuel s’il existe.</li><li><strong>La comparaison</strong> : je compare les contrats du marché à garanties équivalentes et je vous présente l’économie, chiffres à l’appui.</li><li><strong>La signature électronique</strong>, puis je m’occupe des démarches auprès de votre banque jusqu’à l’acceptation du nouveau contrat.</li></ol><p>Votre banque et votre ville ne changent rien : la loi Lemoine s’applique partout en France, et les contrats que je compare s’adressent aux emprunteurs de toute la France. Votre ville n’est pas dans la liste ci-dessous ? Je vous accompagne de la même façon.</p>`;
+  const steps = `<h3 class="local-h3">Comment se passe l’accompagnement</h3><ol class="local-steps"><li><strong>Un premier échange</strong> pour comprendre votre prêt et votre situation.</li><li><strong>Vos documents</strong> : offre de prêt, tableau d’amortissement et contrat d’assurance actuel s’il existe.</li><li><strong>La comparaison</strong> : je compare les contrats du marché à garanties équivalentes et je vous présente l’économie, chiffres à l’appui.</li><li><strong>Les démarches</strong> : je m’occupe de la souscription et des échanges avec votre banque jusqu’à l’acceptation du nouveau contrat.</li></ol><p>Votre banque et votre ville ne changent rien : la loi Lemoine s’applique partout en France, et les contrats que je compare s’adressent aux emprunteurs de toute la France. Votre ville n’est pas dans la liste ci-dessous ? Je vous accompagne de la même façon.</p>`;
   const faqFr = [
-    { q: 'Puis-je faire appel à un courtier qui n’est pas dans ma ville ?', a: 'Oui. Le changement d’assurance de prêt se fait entièrement par écrit et à distance : il n’y a aucun rendez-vous obligatoire en agence, ni chez le courtier, ni à la banque.' },
+    { q: 'Puis-je faire appel à un courtier qui n’est pas dans ma ville ?', a: 'Oui. J’accompagne des emprunteurs partout en France, et la loi Lemoine s’applique de la même façon quelle que soit votre ville ou votre banque.' },
     { q: 'Ma banque est une banque régionale : est-ce un problème ?', a: 'Non. Toutes les banques sont soumises aux mêmes règles : elles doivent accepter un contrat aux garanties équivalentes et motiver un éventuel refus par écrit.' },
     { q: 'Combien coûte votre accompagnement ?', a: 'L’étude est gratuite et sans engagement. Je vous présente l’économie possible avant toute décision.' }
   ];
   localPage({
     file: 'partout-en-france', route: '/assurance-emprunteur/partout-en-france',
-    title: 'Courtier en assurance de prêt à distance, partout en France | GP Finances',
-    description: 'Changez d’assurance de prêt où que vous habitiez : étude, comparaison et démarches entièrement à distance avec un courtier indépendant. Lyon, Marseille, Toulouse, Bordeaux…',
+    title: 'Courtier en assurance de prêt partout en France | GP Finances',
+    description: 'Changez d’assurance de prêt où que vous habitiez : un courtier indépendant compare pour vous et s’occupe des démarches. Lyon, Marseille, Toulouse, Bordeaux…',
     eyebrow: 'Assurance emprunteur · Partout en France',
-    h1: '<h1>Courtier en assurance de prêt,<br>partout en France, <em>à distance.</em></h1>',
+    h1: '<h1>Courtier en assurance de prêt,<br><em>partout en France.</em></h1>',
     heading: 'Où que vous habitiez',
-    intro: 'Le cabinet est à Issy-les-Moulineaux, et j’accompagne aussi des emprunteurs à Lyon, Marseille, Toulouse, Bordeaux, Strasbourg ou en station de ski. L’étude, la comparaison et les démarches se font entièrement à distance.',
+    intro: 'Le cabinet est à Issy-les-Moulineaux, et j’accompagne aussi des emprunteurs à Lyon, Marseille, Toulouse, Bordeaux, Strasbourg ou en station de ski : j’accompagne des clients partout en France.',
     extra: `${steps}${table}<h3 class="local-h3">Vos questions</h3>${faqHtml(faqFr)}`,
     faq: faqFr, areaServed: null,
     breadcrumb: { html: '<nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span>/</span> <a href="/assurance-emprunteur">Assurance emprunteur</a> <span>/</span> <span>Partout en France</span></nav>', schema: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Assurance emprunteur', item: ORIGIN + '/assurance-emprunteur' }, { '@type': 'ListItem', position: 3, name: 'Partout en France', item: ORIGIN + '/assurance-emprunteur/partout-en-france' }] } }

@@ -1,6 +1,6 @@
 import type { VilleData } from "./types.ts";
 
-// Ville hors Île-de-France où GP Finances accompagne des clients, à distance.
+// Ville hors Île-de-France où GP Finances accompagne des clients (partout en France).
 // Prix : base DVF (DGFiP, data.gouv.fr), ventes 2024-2025 des 16 arrondissements (13201 à 13216),
 // même méthode que le 92 (scripts/fetch-local-data-france.cjs). Population : API Géo (INSEE).
 export const marseille: VilleData = {
@@ -21,10 +21,10 @@ export const marseille: VilleData = {
   profilEmprunteurs:
     "Des primo-accédants en appartement, mais aussi des familles qui achètent une maison, avec des capitaux plus élevés et des prêts sur 20 à 25 ans. Plus le capital et la durée sont importants, plus l’écart entre deux assurances compte.",
   accesBureau:
-    "Le cabinet de GP Finances est à Issy-les-Moulineaux, et j’accompagne des emprunteurs marseillais à distance : téléphone, visio et signature électronique. Aucun déplacement n’est nécessaire.",
+    "Le cabinet de GP Finances est à Issy-les-Moulineaux, et j’accompagne des emprunteurs partout en France, dont des Marseillais.",
   angleEditorial: "Appartement ou maison : sur un gros capital, l’assurance de prêt pèse lourd.",
   faqLocales: [
-    { q: "Je suis à Marseille : peut-on tout faire à distance ?", r: "Oui. Vous m’envoyez votre offre de prêt et votre contrat d’assurance actuel, nous en parlons par téléphone ou en visio, puis tout se signe en ligne. J’accompagne déjà des emprunteurs à Marseille ainsi." },
+    { q: "Je suis à Marseille : pouvez-vous m’accompagner ?", r: "Oui. J’accompagne des emprunteurs partout en France, dont à Marseille. Vous m’envoyez votre offre de prêt et votre contrat d’assurance actuel, et je compare les contrats du marché à garanties équivalentes." },
     { q: "J’ai acheté une maison il y a quelques années : est-il trop tard pour changer d’assurance ?", r: "Non. Depuis la loi Lemoine, vous pouvez changer d’assurance de prêt à tout moment, sans frais, si les garanties sont équivalentes. Plus il reste d’années de prêt, plus l’économie peut être importante." },
     { q: "Faut-il un nouveau questionnaire de santé pour changer d’assurance ?", r: "Non, si votre part de prêt est inférieure ou égale à 200 000 € par personne et que le prêt se termine avant vos 60 ans : depuis la loi Lemoine, le questionnaire de santé est supprimé dans ce cas." }
   ],
@@ -35,7 +35,7 @@ export const marseille: VilleData = {
     { fait: "GP Finances accompagne des clients à Marseille", source: "Déclaration du cabinet (décembre 2026)" }
   ],
   meta: {
-    title: "Assurance de prêt à Marseille : courtier à distance | GP Finances",
-    description: "Réduisez le coût de l’assurance de votre prêt à Marseille avec un courtier indépendant, à distance. Étude gratuite, garanties équivalentes, loi Lemoine."
+    title: "Assurance de prêt à Marseille : courtier indépendant | GP Finances",
+    description: "Réduisez le coût de l’assurance de votre prêt à Marseille avec un courtier indépendant. Étude gratuite, garanties équivalentes, loi Lemoine."
   }
 };

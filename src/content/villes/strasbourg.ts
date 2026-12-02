@@ -1,6 +1,6 @@
 import type { VilleData } from "./types.ts";
 
-// Ville hors Île-de-France où GP Finances accompagne des clients, à distance.
+// Ville hors Île-de-France où GP Finances accompagne des clients (partout en France).
 // Prix : non disponibles. L'Alsace et la Moselle relèvent du livre foncier et sont absentes de la
 // base DVF : aucun prix n'est affiché plutôt qu'un chiffre non vérifié. Population : API Géo (INSEE).
 export const strasbourg: VilleData = {
@@ -18,12 +18,12 @@ export const strasbourg: VilleData = {
   profilEmprunteurs:
     "Des fonctionnaires et des salariés des institutions européennes, et des frontaliers qui vivent à Strasbourg et travaillent en Allemagne. Pour un frontalier, l’assurance de prêt doit couvrir correctement une activité exercée à l’étranger : c’est un point à vérifier dans chaque contrat.",
   accesBureau:
-    "Le cabinet de GP Finances est à Issy-les-Moulineaux ; j’accompagne des emprunteurs strasbourgeois à distance, par téléphone ou en visio, avec signature électronique.",
+    "Le cabinet de GP Finances est à Issy-les-Moulineaux, et j’accompagne des emprunteurs partout en France, dont des Strasbourgeois.",
   angleEditorial: "Frontaliers et salariés d’institutions : vérifier que l’assurance suit votre situation.",
   faqLocales: [
     { q: "Je vis à Strasbourg et je travaille en Allemagne : puis-je souscrire une assurance de prêt française ?", r: "Oui, en général, mais toutes les garanties ne fonctionnent pas de la même façon pour une activité exercée à l’étranger, notamment l’incapacité de travail. Je vérifie ce point dans les conditions du contrat avant de vous le proposer." },
     { q: "Le livre foncier alsacien change-t-il quelque chose pour l’assurance de prêt ?", r: "Non. Le livre foncier concerne l’enregistrement de la propriété. L’assurance de prêt, elle, suit les mêmes règles que partout en France, loi Lemoine comprise." },
-    { q: "Je suis à Strasbourg : faut-il venir au cabinet ?", r: "Non. Tout se fait à distance : échange par téléphone ou en visio, envoi des documents par e-mail, signature en ligne. J’accompagne déjà des emprunteurs à Strasbourg ainsi." }
+    { q: "Je suis à Strasbourg : pouvez-vous m’accompagner ?", r: "Oui. J’accompagne des emprunteurs partout en France, dont à Strasbourg. Vous m’envoyez votre offre de prêt et votre contrat actuel, et je compare les contrats du marché à garanties équivalentes." }
   ],
   faitsSources: [
     { fait: "Grande Île, Neudorf, Krutenau, Robertsau, Esplanade, Conseil des XV sont des quartiers de Strasbourg", source: "Wikipédia « Quartiers de Strasbourg »" },
@@ -32,7 +32,7 @@ export const strasbourg: VilleData = {
     { fait: "GP Finances accompagne des clients à Strasbourg", source: "Déclaration du cabinet (décembre 2026)" }
   ],
   meta: {
-    title: "Assurance de prêt à Strasbourg : courtier à distance | GP Finances",
-    description: "Assurance de prêt à Strasbourg : un courtier indépendant compare pour vous, à distance. Frontaliers, salariés des institutions : garanties vérifiées, loi Lemoine."
+    title: "Assurance de prêt à Strasbourg : courtier indépendant | GP Finances",
+    description: "Assurance de prêt à Strasbourg : un courtier indépendant compare pour vous. Frontaliers, salariés des institutions : garanties vérifiées, loi Lemoine."
   }
 };

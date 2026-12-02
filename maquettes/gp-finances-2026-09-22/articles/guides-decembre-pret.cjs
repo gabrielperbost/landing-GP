@@ -145,7 +145,7 @@ module.exports = [
     { q: 'Puis-je changer l’assurance du prêt de mon appartement en location ?', a: 'Oui, à tout moment et sans frais depuis la loi Lemoine, à condition que le nouveau contrat offre des garanties équivalentes à celles exigées par la banque.' },
     { q: 'Les intérêts et l’assurance de prêt sont-ils déductibles des loyers ?', a: 'Pour une location nue imposée au régime réel, les intérêts d’emprunt et les primes de l’assurance décès qui garantit le prêt font partie des frais d’emprunt déductibles des revenus fonciers. Les règles diffèrent en location meublée : vérifiez votre régime.' }
   ],
-  cta: { kind: 'call', project: 'Assurance emprunteur', label: 'Comparer l’assurance de mon prêt', text: 'Résidence secondaire ou investissement locatif : je compare votre assurance actuelle avec le marché, à garanties équivalentes, entièrement à distance.' },
+  cta: { kind: 'call', project: 'Assurance emprunteur', label: 'Comparer l’assurance de mon prêt', text: 'Résidence secondaire ou investissement locatif : je compare votre assurance actuelle avec le marché, à garanties équivalentes, où que vous habitiez en France.' },
   sources: [
     { label: 'Service-public.fr : comment obtenir une assurance emprunteur pour un crédit immobilier ?', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F1671' },
     { label: 'Légifrance : arrêté du 29 avril 2015 sur la fiche standardisée d’information', url: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000030555752/' },

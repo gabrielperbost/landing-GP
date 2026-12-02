@@ -1,6 +1,6 @@
 import type { VilleData } from "./types.ts";
 
-// Ville hors Île-de-France où GP Finances accompagne des clients, à distance.
+// Ville hors Île-de-France où GP Finances accompagne des clients (partout en France).
 // Prix : base DVF (DGFiP, data.gouv.fr), ventes 2024-2025 (commune 31555), même méthode que le 92
 // (scripts/fetch-local-data-france.cjs). Population : API Géo (INSEE).
 export const toulouse: VilleData = {
@@ -21,12 +21,12 @@ export const toulouse: VilleData = {
   profilEmprunteurs:
     "Beaucoup d’ingénieurs et de cadres, dans l’aéronautique et le spatial notamment, et de jeunes actifs. Ce sont souvent de bons profils pour l’assurance de prêt : jeunes, non-fumeurs, en bonne santé. Ils paient pourtant le tarif standard de la banque s’ils ne comparent pas.",
   accesBureau:
-    "Le cabinet de GP Finances est à Issy-les-Moulineaux ; j’accompagne des emprunteurs toulousains entièrement à distance, par téléphone ou en visio, avec signature électronique.",
+    "Le cabinet de GP Finances est à Issy-les-Moulineaux, et j’accompagne des emprunteurs partout en France, dont des Toulousains.",
   angleEditorial: "Jeune et en bonne santé : un profil qui paie souvent trop cher l’assurance de la banque.",
   faqLocales: [
     { q: "J’ai moins de 35 ans et je ne fume pas : puis-je vraiment payer moins cher ?", r: "C’est souvent le cas : le contrat de groupe de la banque applique un tarif moyen à tous ses emprunteurs, alors qu’un contrat individuel tient compte de votre âge et de votre profil. L’écart se calcule sur votre offre de prêt." },
     { q: "Je pars souvent en déplacement à l’étranger pour mon travail : est-ce un problème ?", r: "Il faut le signaler. Certains contrats limitent les garanties pour les séjours longs ou dans certains pays. Je vérifie ce point dans les conditions du contrat proposé." },
-    { q: "Je suis à Toulouse : comment se passe l’étude ?", r: "À distance : vous m’envoyez votre offre de prêt, nous échangeons par téléphone ou en visio, puis la souscription se signe en ligne. J’accompagne déjà des emprunteurs à Toulouse de cette façon." }
+    { q: "Je suis à Toulouse : pouvez-vous m’accompagner ?", r: "Oui. J’accompagne des emprunteurs partout en France, dont à Toulouse. Vous m’envoyez votre offre de prêt, je compare les contrats du marché et je m’occupe des démarches auprès de votre banque." }
   ],
   faitsSources: [
     { fait: "Capitole, Carmes, Saint-Cyprien, Minimes, Compans-Caffarelli, Côte Pavée sont des quartiers de Toulouse", source: "Wikipédia « Quartiers de Toulouse »" },
@@ -35,7 +35,7 @@ export const toulouse: VilleData = {
     { fait: "GP Finances accompagne des clients à Toulouse", source: "Déclaration du cabinet (décembre 2026)" }
   ],
   meta: {
-    title: "Assurance de prêt à Toulouse : courtier à distance | GP Finances",
-    description: "Assurance de prêt à Toulouse : comparez avec un courtier indépendant, à distance. Jeune et en bonne santé, vous payez peut-être trop cher l’assurance de la banque."
+    title: "Assurance de prêt à Toulouse : courtier indépendant | GP Finances",
+    description: "Assurance de prêt à Toulouse : comparez avec un courtier indépendant. Jeune et en bonne santé, vous payez peut-être trop cher l’assurance de la banque."
   }
 };

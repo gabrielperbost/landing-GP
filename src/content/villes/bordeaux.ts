@@ -1,6 +1,6 @@
 import type { VilleData } from "./types.ts";
 
-// Ville hors Île-de-France où GP Finances accompagne des clients (Bordeaux et sa métropole), à distance.
+// Ville hors Île-de-France où GP Finances accompagne des clients (Bordeaux et sa métropole).
 // Prix : base DVF (DGFiP, data.gouv.fr), ventes 2024-2025 (commune 33063), même méthode que le 92
 // (scripts/fetch-local-data-france.cjs). Population : API Géo (INSEE).
 export const bordeaux: VilleData = {
@@ -21,10 +21,10 @@ export const bordeaux: VilleData = {
   profilEmprunteurs:
     "Des couples et des familles qui achètent une maison dans Bordeaux ou en périphérie, avec un capital important. Le prix médian d’une maison vendue à Bordeaux dépasse 450 000 € : sur ce type de prêt, l’assurance représente plusieurs milliers d’euros d’écart entre deux contrats.",
   accesBureau:
-    "Le cabinet de GP Finances est à Issy-les-Moulineaux ; j’accompagne des emprunteurs à Bordeaux et dans sa métropole, entièrement à distance (téléphone, visio, signature électronique).",
+    "Le cabinet de GP Finances est à Issy-les-Moulineaux, et j’accompagne des emprunteurs partout en France, dont à Bordeaux et dans sa métropole.",
   angleEditorial: "Bordeaux et sa métropole : une maison, un gros capital, une assurance à comparer.",
   faqLocales: [
-    { q: "J’habite en périphérie de Bordeaux (Mérignac, Pessac, Talence…) : pouvez-vous m’accompagner ?", r: "Oui, où que vous habitiez : l’étude et la souscription se font entièrement à distance. J’accompagne déjà des emprunteurs à Bordeaux et dans sa périphérie." },
+    { q: "J’habite en périphérie de Bordeaux (Mérignac, Pessac, Talence…) : pouvez-vous m’accompagner ?", r: "Oui. J’accompagne des emprunteurs partout en France, dont à Bordeaux et dans sa périphérie." },
     { q: "Je change d’assurance : ma banque peut-elle modifier mon taux de crédit ?", r: "Non. La banque ne peut pas modifier les conditions de votre prêt, ni facturer de frais, parce que vous changez d’assurance. Elle doit seulement vérifier l’équivalence des garanties." },
     { q: "À quel moment l’économie est-elle la plus importante ?", r: "En début de prêt, quand il reste beaucoup d’années à payer et un capital élevé. C’est pourquoi il vaut mieux comparer dès la signature, ou le plus tôt possible après." }
   ],
@@ -36,7 +36,7 @@ export const bordeaux: VilleData = {
     { fait: "GP Finances accompagne des clients à Bordeaux et en périphérie", source: "Déclaration du cabinet (décembre 2026)" }
   ],
   meta: {
-    title: "Assurance de prêt à Bordeaux : courtier à distance | GP Finances",
-    description: "Assurance de prêt à Bordeaux et dans sa métropole : un courtier indépendant compare pour vous, entièrement à distance. Étude gratuite, loi Lemoine."
+    title: "Assurance de prêt à Bordeaux : courtier indépendant | GP Finances",
+    description: "Assurance de prêt à Bordeaux et dans sa métropole : un courtier indépendant compare pour vous. Étude gratuite, loi Lemoine."
   }
 };
