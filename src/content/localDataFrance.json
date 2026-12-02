@@ -1,0 +1,161 @@
+{
+ "retrievedAt": "2026-12-02",
+ "years": [
+  2024,
+  2025
+ ],
+ "sources": {
+  "prices": "DGFiP, base DVF (Demandes de valeurs foncières), data.gouv.fr",
+  "population": "INSEE, via API Géo (geo.api.gouv.fr)"
+ },
+ "cities": {
+  "lyon": {
+   "insee": "69123",
+   "nom": "Lyon",
+   "population": 519127,
+   "codesPostaux": [
+    "69001",
+    "69002",
+    "69003",
+    "69004",
+    "69005",
+    "69006",
+    "69007",
+    "69008",
+    "69009"
+   ],
+   "flats": {
+    "sales": 12297,
+    "medianPerM2": 4483,
+    "medianPrice": 243000,
+    "medianArea": 61
+   },
+   "houses": {
+    "sales": 294,
+    "medianPerM2": 5563,
+    "medianPrice": 582818,
+    "medianArea": 109
+   }
+  },
+  "marseille": {
+   "insee": "13055",
+   "nom": "Marseille",
+   "population": 886040,
+   "codesPostaux": [
+    "13001",
+    "13002",
+    "13003",
+    "13004",
+    "13005",
+    "13006",
+    "13007",
+    "13008",
+    "13009",
+    "13010",
+    "13011",
+    "13012",
+    "13013",
+    "13014",
+    "13015",
+    "13016"
+   ],
+   "flats": {
+    "sales": 17569,
+    "medianPerM2": 3293,
+    "medianPrice": 177000,
+    "medianArea": 60
+   },
+   "houses": {
+    "sales": 2496,
+    "medianPerM2": 4688,
+    "medianPrice": 404625,
+    "medianArea": 88
+   }
+  },
+  "toulouse": {
+   "insee": "31555",
+   "nom": "Toulouse",
+   "population": 514819,
+   "codesPostaux": [
+    "31000",
+    "31100",
+    "31200",
+    "31300",
+    "31400",
+    "31500"
+   ],
+   "flats": {
+    "sales": 11868,
+    "medianPerM2": 3273,
+    "medianPrice": 158000,
+    "medianArea": 54
+   },
+   "houses": {
+    "sales": 2059,
+    "medianPerM2": 3727,
+    "medianPrice": 354420,
+    "medianArea": 94
+   }
+  },
+  "bordeaux": {
+   "insee": "33063",
+   "nom": "Bordeaux",
+   "population": 267991,
+   "codesPostaux": [
+    "33000",
+    "33100",
+    "33200",
+    "33300",
+    "33800"
+   ],
+   "flats": {
+    "sales": 6197,
+    "medianPerM2": 4167,
+    "medianPrice": 205000,
+    "medianArea": 51
+   },
+   "houses": {
+    "sales": 1904,
+    "medianPerM2": 4903,
+    "medianPrice": 480000,
+    "medianArea": 98
+   }
+  },
+  "strasbourg": {
+   "insee": "67482",
+   "nom": "Strasbourg",
+   "population": 293771,
+   "codesPostaux": [
+    "67000",
+    "67100",
+    "67200"
+   ],
+   "flats": {
+    "sales": 0
+   },
+   "houses": {
+    "sales": 0
+   }
+  },
+  "chamonix-mont-blanc": {
+   "insee": "74056",
+   "nom": "Chamonix-Mont-Blanc",
+   "population": 8705,
+   "codesPostaux": [
+    "74400"
+   ],
+   "flats": {
+    "sales": 500,
+    "medianPerM2": 9556,
+    "medianPrice": 337590,
+    "medianArea": 37
+   },
+   "houses": {
+    "sales": 86,
+    "medianPerM2": 13810,
+    "medianPrice": 1537500,
+    "medianArea": 113
+   }
+  }
+ }
+}

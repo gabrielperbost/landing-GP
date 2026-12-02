@@ -20,7 +20,7 @@ export type VilleData = {
   nom: string;
   type: "commune" | "arrondissement";
   codesPostaux: string[];
-  departement: "92" | "75";
+  departement: "92" | "75" | "69" | "13" | "31" | "33" | "67" | "74";
 
   /** Slugs (pas les noms) des villes/arrondissements voisins, pour le maillage interne. */
   villesVoisines: string[];

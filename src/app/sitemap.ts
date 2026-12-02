@@ -68,7 +68,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     // Les 20 arrondissements de Paris (VILLES contient aussi les communes du 92, déjà listées
     // ci-dessus via CITIES_92 : on ne garde ici que departement === "75").
-    ...VILLES.filter((v) => v.departement === "75").map((v) => ({
+    { url: `${BASE_URL}/assurance-emprunteur/partout-en-france`, lastModified: new Date("2026-12-02"), changeFrequency: "monthly" as const, priority: 0.8 },
+    ...VILLES.filter((v) => v.departement !== "92").map((v) => ({
       url: `${BASE_URL}/assurance-emprunteur/${v.slug}`,
       lastModified: new Date("2026-10-02"),
       changeFrequency: "weekly" as const,

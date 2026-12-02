@@ -54,6 +54,12 @@ import { vanves } from "./vanves.ts";
 import { vaucresson } from "./vaucresson.ts";
 import { villeDAvray } from "./ville-d-avray.ts";
 import { villeneuveLaGarenne } from "./villeneuve-la-garenne.ts";
+import { lyon } from "./lyon.ts";
+import { marseille } from "./marseille.ts";
+import { toulouse } from "./toulouse.ts";
+import { bordeaux } from "./bordeaux.ts";
+import { strasbourg } from "./strasbourg.ts";
+import { chamonixMontBlanc } from "./chamonix-mont-blanc.ts";
 import type { VilleData } from "./types.ts";
 
 // Une entrée par ville migrée/créée.
@@ -115,7 +121,13 @@ export const VILLES: VilleData[] = [
   vanves,
   vaucresson,
   villeDAvray,
-  villeneuveLaGarenne
+  villeneuveLaGarenne,
+  lyon,
+  marseille,
+  toulouse,
+  bordeaux,
+  strasbourg,
+  chamonixMontBlanc
 ];
 
 export const getVilleBySlug = (slug: string): VilleData | undefined => VILLES.find((v) => v.slug === slug);
