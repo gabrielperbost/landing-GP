@@ -121,11 +121,14 @@ module.exports = [
   published: true,
   title: 'Assurance emprunteur : les taux remontent, votre assurance de prêt peut compenser',
   seoTitle: 'Taux immobilier en hausse : l’assurance de prêt compense',
-  description: 'Les taux de crédit immobilier ont nettement augmenté à la rentrée 2026. Il existe un levier simple pour alléger la facture : changer d’assurance emprunteur.',
+  description: 'Taux de crédit immobilier proches de 4 % sur 25 ans en décembre 2026, nouvelle décision de la BCE attendue le 17 décembre : changer d’assurance emprunteur reste un levier simple pour alléger la facture.',
   readMinutes: 6,
-  updated: '2026-10-08',
-  intro: 'Les taux de crédit immobilier ont nettement augmenté à la rentrée 2026. Pour ceux qui ont déjà un prêt, il existe pourtant un levier simple pour alléger la facture, et beaucoup l’ignorent encore : changer d’assurance emprunteur.',
+  updated: '2026-12-07',
+  intro: 'Les taux de crédit immobilier ont nettement augmenté depuis la rentrée 2026 et approchent 4 % sur 25 ans en décembre. Pour ceux qui ont déjà un prêt, il existe pourtant un levier simple pour alléger la facture, et beaucoup l’ignorent encore : changer d’assurance emprunteur.',
   sections: [
+    { h2: 'Décembre 2026 : bientôt 4 % sur 25 ans', html: `
+<p>La hausse s’est poursuivie tout l’automne. Début décembre 2026, le taux moyen obtenu atteint <strong>3,78 % sur 20 ans et 3,88 % sur 25 ans</strong> selon le baromètre CAFPI, et 3,80 % et 3,91 % selon Pretto. Pour les emprunteurs aux revenus plus modestes, il dépasse déjà 4 % sur 25 ans chez certains courtiers.</p>
+<p>La Banque centrale européenne a relevé son taux de dépôt deux fois en 2026, en juin puis en septembre, à 2,50 %. Elle se réunit les 16 et 17 décembre, et une nouvelle hausse, à 2,75 %, est largement attendue. Si elle se confirme, les taux de crédit devraient continuer de monter début 2027.</p>` },
     { h2: 'Une rentrée marquée par la hausse des taux', html: `
 <p>En octobre 2026, le taux moyen d’un crédit immobilier atteint <strong>3,66 % sur 20 ans</strong>, contre 3,17 % au premier trimestre, selon le baromètre Pretto. Sur 25 ans, il passe à 3,75 %.</p>
 <p>La cause principale : le taux auquel l’État français emprunte sur 10 ans a bondi d’environ un point en trois mois, jusqu’à 4,94 % le 1er octobre, son plus haut niveau depuis 2002. Les banques répercutent cette hausse sur leurs offres. Pour les nouveaux acheteurs, chaque dixième de point compte.</p>` },
@@ -167,6 +170,8 @@ module.exports = [
   ],
   cta: { kind: 'simulator', href: '/assurance-emprunteur#simuler-assurance', label: 'Estimer mon économie', text: 'Estimez en 2 minutes ce que vous pourriez économiser avec notre simulateur, ou prenez rendez-vous : je m’occupe de toutes les démarches, y compris auprès de votre banque.' },
   sources: [
+    { label: 'CAFPI : les taux de crédit immobilier en décembre 2026', url: 'https://www.cafpi.fr/credit-immobilier/barometre-taux/actualites-taux/analyse-taux-credit-immobilier-decembre-2026' },
+    { label: 'Pretto : analyse des taux immobiliers, décembre 2026', url: 'https://www.pretto.fr/taux-immobilier/historique-taux-immobilier/2026/analyse-taux-immobilier-decembre-2026/' },
     { label: 'Pretto : analyse des taux immobiliers, octobre 2026', url: 'https://www.pretto.fr/taux-immobilier/historique-taux-immobilier/2026/analyse-taux-immobilier-octobre-2026/' },
     { label: 'Club Patrimoine : taux des emprunts d’État à 10 ans', url: 'https://www.clubpatrimoine.com/contenus/graph-du-jour-taux-emprunts-etat-10-ans' },
     { label: 'Magnolia : assurance emprunteur, les banques enfin prêtes à respecter la loi Lemoine en 2026 ?', url: 'https://www.magnolia.fr/actualites/assurance-emprunteur/assurance-emprunteur-banques-enfin-respecter-loi-lemoine-en-2026' },
