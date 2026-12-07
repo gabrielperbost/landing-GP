@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 96" width="450" height="96" role="img" aria-label="Roulez Jeunesse, volets solaires">
+<rect x="6" y="6" width="84" height="84" rx="12" fill="#FBF5E6" stroke="#FBF5E6" stroke-width="6"/>
+<path d="M22 87a26 26 0 0 1 52 0z" fill="#F6B817"/>
+<rect x="9" y="13" width="78" height="8" fill="#14213D"/><rect x="9" y="25" width="78" height="8" fill="#14213D"/><rect x="9" y="37" width="78" height="8" fill="#14213D"/><rect x="9" y="49" width="78" height="8" fill="#14213D"/>
+<text x="112" y="50" font-family="'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="40" textLength="326" lengthAdjust="spacingAndGlyphs" fill="#FBF5E6">Roulez Jeunesse</text>
+<text x="114" y="80" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="19" textLength="206" lengthAdjust="spacingAndGlyphs" fill="#F6B817">VOLETS SOLAIRES</text>
+</svg>
