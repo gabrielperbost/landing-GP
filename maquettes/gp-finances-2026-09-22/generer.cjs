@@ -106,9 +106,9 @@ for(const s of services){
  if(PARTENAIRES.length){
   const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const cartes=PARTENAIRES.map(p=>`<article class="partner-card">
-   <a class="partner-logo${p.fondLogo==='sombre'?' partner-logo-dark':''}" href="${esc(p.site)}" target="_blank" rel="noopener"><img src="assets/${esc(p.logo)}" alt="Logo ${esc(p.nom)}" loading="lazy"></a>
+   ${p.site?`<a class="partner-logo${p.fondLogo==='sombre'?' partner-logo-dark':''}" href="${esc(p.site)}" target="_blank" rel="noopener"><img src="assets/${esc(p.logo)}" alt="Logo ${esc(p.nom)}" loading="lazy"></a>`:`<span class="partner-logo${p.fondLogo==='sombre'?' partner-logo-dark':''}"><img src="assets/${esc(p.logo)}" alt="Logo ${esc(p.nom)}" loading="lazy"></span>`}
    <div><p class="partner-type">${esc(p.type)}${p.ville?' · '+esc(p.ville):''}</p><h3>${esc(p.nom)}</h3><p>${esc(p.texte)}</p>
-   <a class="partner-link" href="${esc(p.site)}" target="_blank" rel="noopener">Voir le site ${icon('arrow')}</a></div>
+   ${p.site?`<a class="partner-link" href="${esc(p.site)}" target="_blank" rel="noopener">Voir le site ${icon('arrow')}</a>`:''}</div>
   </article>`).join('');
   const inner=`<a href="index.html" class="breadcrumb">Accueil <span>/</span> Nos partenaires</a>
  <p class="eyebrow"><span></span>Nos partenaires</p><h1>Les professionnels avec qui nous travaillons</h1>
