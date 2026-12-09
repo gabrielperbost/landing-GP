@@ -6,7 +6,7 @@ module.exports = [
   service: 'prevoyance',
   published: true,
   title: 'Prévoyance des indépendants : que se passe-t-il en cas d’arrêt de travail ?',
-  seoTitle: 'Prévoyance des indépendants : arrêt de travail et invalidité',
+  seoTitle: 'Prévoyance indépendant (TNS) : arrêt de travail, invalidité',
   description: 'Indépendant, dirigeant, profession libérale : que se passe-t-il si vous ne pouvez plus travailler ? Ce que couvre une prévoyance et comment la choisir.',
   readMinutes: 6,
   updated: '2026-09-25',

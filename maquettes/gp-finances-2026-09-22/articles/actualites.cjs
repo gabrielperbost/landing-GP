@@ -61,8 +61,8 @@ module.exports = [
   service: 'per',
   published: true,
   title: 'Plafond PER 2027 : les nouveaux montants avec un plafond de la Sécu à 48 900 €',
-  seoTitle: 'Plafond PER 2027 : montants salariés et indépendants',
-  description: 'PASS 2027 à 48 900 € : plafonds de déduction PER pour les salariés et les indépendants en 2026, 2027 et 2028, avec exemples chiffrés.',
+  seoTitle: 'PASS 2027 : 48 900 €, montant et plafonds PER 2027',
+  description: 'Le PASS 2027 (plafond annuel de la Sécurité sociale) est fixé à 48 900 €, soit 4 075 € par mois. Ce qu’il change pour le plafond PER des salariés et des indépendants, avec les tableaux 2026, 2027 et 2028.',
   readMinutes: 6,
   updated: '2026-11-13',
   intro: 'Le plafond annuel de la Sécurité sociale (PASS) passera à 48 900 € au 1er janvier 2027, contre 48 060 € en 2026. Ce chiffre détermine combien vous pouvez déduire de vos revenus en versant sur un PER. Mais le calendrier diffère selon que vous êtes salarié ou indépendant. Voici les montants qui s’appliquent, année par année.',
@@ -115,8 +115,8 @@ module.exports = [
   service: 'assurance-vie',
   published: true,
   title: 'Fonds en euros : pourquoi leur rendement devrait progresser en 2026, et ce que la hausse des taux change pour vous',
-  seoTitle: 'Fonds euros 2026 : rendement en hausse et taux de l’OAT',
-  description: 'Le taux de l’OAT 10 ans a dépassé 5 % en octobre 2026, une première depuis 2002. Ce que cette hausse change pour le rendement des fonds en euros, les unités de compte et vos arbitrages.',
+  seoTitle: 'Rendement fonds euros 2026 : quels taux attendre ?',
+  description: 'Rendement des fonds en euros 2026 : environ 2,9 % attendu, contre 2,6 % pour 2025, porté par la hausse de l’OAT à plus de 5 %. Ce que cela change pour votre assurance-vie et vos arbitrages.',
   readMinutes: 7,
   updated: '2026-11-13',
   intro: 'Le 21 octobre 2026, l’État français a emprunté à 10 ans au-dessus de 5 %, une première depuis juillet 2002. Une mauvaise nouvelle pour les finances publiques et pour les emprunteurs, mais pas forcément pour les épargnants : les fonds en euros de l’assurance-vie placent l’essentiel de leur argent en obligations. Voici ce que cela change, et ce que cela ne change pas.',
@@ -133,6 +133,7 @@ module.exports = [
 <p>Le cabinet d’études Facts &amp; Figures anticipe ainsi un rendement moyen des fonds en euros d’environ <strong>2,9 % au titre de 2026</strong>, contre environ 2,6 % pour 2025, avec des bonus nettement plus élevés sur certains contrats.</p>
 <div class="art-callout"><strong>À noter :</strong> les taux réellement servis pour 2026 ne seront connus qu’en janvier 2027. Les chiffres qui circulent aujourd’hui sont des estimations.</div>` },
     { h2: 'Attention aux bonus sous conditions', html: `
+<div class="art-callout"><strong>Décembre 2026 :</strong> les offres de fin d’année et la mise en garde de l’ACPR du 3 décembre sont détaillées dans notre article <a href="conseil-fonds-euros-bonus-fin-annee-2026-vigilance-acpr.html">Fonds en euros boostés : les bonus de fin d’année 2026</a>.</div>
 <p>Pour attirer l’épargne, de nombreux assureurs proposent un <strong>taux boosté</strong> : par exemple un demi-point ou un point de plus, à condition de placer une part minimale, souvent 30 à 50 %, en unités de compte, ou de faire un versement avant une date donnée.</p>
 <p>Ces offres peuvent être intéressantes, mais il faut regarder la durée du bonus, les conditions et le risque des unités de compte imposées. Un taux affiché de 4 ou 5 % ne s’applique souvent qu’à une partie de votre épargne et pour une année.</p>` },
     { h2: 'Et les unités de compte ?', html: `
@@ -169,8 +170,8 @@ module.exports = [
   service: 'prevoyance',
   published: true,
   title: 'Arrêts de travail limités à un mois depuis le 1er septembre 2026 : ce que ça change pour vos indemnités et votre prévoyance',
-  seoTitle: 'Arrêt de travail limité à un mois : ce qui change',
-  description: 'Depuis le 1er septembre 2026, un premier arrêt de travail est limité à un mois et une prolongation à deux mois. Effets sur les indemnités, la prévoyance et l’assurance de prêt.',
+  seoTitle: 'Arrêt maladie limité à 1 mois : ce qui change en 2026',
+  description: 'Arrêt maladie : depuis le 1er septembre 2026, un premier arrêt est limité à un mois et chaque prolongation à deux mois. Ce qui change pour vos indemnités, votre prévoyance et votre assurance de prêt.',
   readMinutes: 6,
   updated: '2026-11-13',
   intro: 'Depuis le 1er septembre 2026, un médecin ne peut plus prescrire un premier arrêt de travail de plus d’un mois, ni une prolongation de plus de deux mois, sauf justification. La mesure vise à mieux contrôler les arrêts longs. Pour vous, elle ne réduit pas vos droits, mais elle change le rythme des démarches, et elle rappelle combien la Sécurité sociale indemnise peu.',
