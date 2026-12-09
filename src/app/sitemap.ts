@@ -22,7 +22,8 @@ const ARTICLES_DATES: Record<string, Date> = Object.fromEntries([
   ...["transferer-per-perp-madelin-frais-delais", "retrait-assurance-vie-fiscalite-rachat-partiel", "droit-a-l-oubli-assurance-pret-cancer"].map((slug) => [`/conseils/${slug}`, new Date("2026-11-26")]),
   ...["verser-per-avant-31-decembre-reduire-impots", "per-dirigeant-gerant-sarl-president-sas"].map((slug) => [`/conseils/${slug}`, new Date("2026-12-01")]),
   ...["assurance-pret-sports-a-risque-ski-alpinisme-parapente", "garanties-assurance-pret-deces-ptia-itt-ipt-ipp", "assurance-pret-investissement-locatif-residence-secondaire", "assurance-vie-abattement-152500-100000-senat-budget-2027"].map((slug) => [`/conseils/${slug}`, new Date("2026-12-02")]),
-  ...["abattement-10-retraites-plafond-1000-senat-budget-2027", "fonds-euros-ou-unites-de-compte-differences", "hausse-taux-credit-immobilier-assurance-emprunteur"].map((slug) => [`/conseils/${slug}`, new Date("2026-12-07")])
+  ...["abattement-10-retraites-plafond-1000-senat-budget-2027", "fonds-euros-ou-unites-de-compte-differences", "hausse-taux-credit-immobilier-assurance-emprunteur"].map((slug) => [`/conseils/${slug}`, new Date("2026-12-07")]),
+  ...["fonds-euros-bonus-fin-annee-2026-vigilance-acpr"].map((slug) => [`/conseils/${slug}`, new Date("2026-12-09")])
 ]);
 
 export default function sitemap(): MetadataRoute.Sitemap {
