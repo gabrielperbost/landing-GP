@@ -120,11 +120,12 @@ if (ARTICLES.length) {
     ARTICLE_BY_NAME.set('conseil-' + a.slug, a);
   }
 }
+const OG_KEYS = new Set(['assurance-vie', 'per', 'assurance-emprunteur', 'prevoyance', 'mutuelle', 'regroupement-credits']);
 const articleSchemas = (a, route) => [
   JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.updated, dateModified: a.updated,
     author: { '@type': 'Person', name: 'Gabriel Perbost', jobTitle: 'Courtier indépendant', url: ORIGIN + '/nous-trouver' },
     publisher: { '@type': 'Organization', name: 'GP Finances', url: ORIGIN }, mainEntityOfPage: ORIGIN + route,
-    image: ORIGIN + '/site/assets/gabriel-perbost.jpeg', inLanguage: 'fr-FR' }),
+    image: [ORIGIN + '/site/assets/og-' + (OG_KEYS.has(a.service) ? a.service : 'site') + '.jpg', ORIGIN + '/site/assets/gabriel-perbost.jpeg'], inLanguage: 'fr-FR' }),
   JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Accueil', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Conseils', item: ORIGIN + '/conseils' },
     { '@type': 'ListItem', position: 3, name: a.title, item: ORIGIN + route }] })
@@ -180,7 +181,10 @@ for (const [name, route] of Object.entries(ROUTES)) {
   // adresse canonique, partage et données structurées
   const title = (/<title>([^<]*)<\/title>/.exec(html) || [])[1] || 'GP Finances';
   const description = (/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || '';
-  const head = `<link rel="canonical" href="${ORIGIN}${route}"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="GP Finances"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${ORIGIN}${route}"><script type="application/ld+json">${ld(title, description, route)}</script>${breadcrumbSchema(NAMES[name], route) ? `<script type="application/ld+json">${breadcrumbSchema(NAMES[name], route)}</script>` : ''}${faqSchema(html) ? `<script type="application/ld+json">${faqSchema(html)}</script>` : ''}${ARTICLE_BY_NAME.has(name) ? articleSchemas(ARTICLE_BY_NAME.get(name), route).map(j => `<script type="application/ld+json">${j}</script>`).join('') : ''}${name === 'conseils' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Conseils', item: ORIGIN + '/conseils' }] })}</script>` : ''}`;
+  // image de partage : rubrique de l'article ou de la page produit, sinon image générale du site
+  const ogKey = ARTICLE_BY_NAME.has(name) ? ARTICLE_BY_NAME.get(name).service : (OG_KEYS.has(name) ? name : 'site');
+  const ogImage = `${ORIGIN}/site/assets/og-${OG_KEYS.has(ogKey) ? ogKey : 'site'}.jpg`;
+  const head = `<link rel="canonical" href="${ORIGIN}${route}"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="GP Finances"><meta property="og:image" content="${ogImage}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogImage}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${ORIGIN}${route}"><script type="application/ld+json">${ld(title, description, route)}</script>${breadcrumbSchema(NAMES[name], route) ? `<script type="application/ld+json">${breadcrumbSchema(NAMES[name], route)}</script>` : ''}${faqSchema(html) ? `<script type="application/ld+json">${faqSchema(html)}</script>` : ''}${ARTICLE_BY_NAME.has(name) ? articleSchemas(ARTICLE_BY_NAME.get(name), route).map(j => `<script type="application/ld+json">${j}</script>`).join('') : ''}${name === 'conseils' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Conseils', item: ORIGIN + '/conseils' }] })}</script>` : ''}`;
   html = html.replace('</head>', head + '</head>');
   if (/Maquette|Aperçu privé|noindex/.test(html)) errors.push(`${name}: reste une trace de la maquette (Maquette / Aperçu privé / noindex)`);
 
