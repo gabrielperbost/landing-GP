@@ -173,11 +173,20 @@ for (const [name, route] of Object.entries(ROUTES)) {
     if (html.includes('<section class="final-section">')) html = html.replace('<section class="final-section">', bloc + '<section class="final-section">');
     else errors.push(`${name}: bloc final introuvable pour les guides`);
   }
+  // Accueil -> 3 derniers articles (les actualités de la veille profitent ainsi de la force de la page d'accueil).
+  if (name === 'index' && ARTICLES.length) {
+    const latest = [...ARTICLES].sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || ''))).slice(0, 3);
+    const bloc = `<section class="section product-guides" id="actualites"><div class="container"><div class="section-heading"><p class="eyebrow"><span></span>Actualités</p><h2>Nos derniers articles</h2></div><div class="guide-grid">${latest.map(a => `<a class="guide-card" href="/conseils/${a.slug}"><span class="small-caps">${CAT_NAME[a.service] || 'Conseil'} · ${a.readMinutes ? a.readMinutes + ' min de lecture' : 'Guide'}</span><strong>${a.title}</strong><p>${a.description}</p><span class="text-link">Lire l’article →</span></a>`).join('')}</div><p class="conseils-more"><a class="button button-outline" href="/conseils">Tous nos conseils →</a></p></div></section>`;
+    if (html.includes('<section class="final-section">')) html = html.replace('<section class="final-section">', bloc + '<section class="final-section">');
+    else errors.push('index: bloc final introuvable pour les derniers articles');
+  }
   if (name === 'assurance-emprunteur') html = html.replace('<p class="eyebrow"><span></span>Assurance emprunteur</p>', '<p class="eyebrow"><span></span>Assurance de prêt · Assurance emprunteur</p>');
   // titre et description optimisés
   if (SEO[name]) {
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${SEO[name][0]}</title>`).replace(/(<meta name="description" content=")[^"]*(")/, `$1${SEO[name][1]}$2`);
   }
+  // titres trop longs (> 62 caractères) : Google les coupe ; on retire alors « | GP Finances » pour garder le sujet visible
+  html = html.replace(/<title>([^<]*) \| GP Finances<\/title>/, (m, t) => (t.length + 14 > 62 ? `<title>${t}</title>` : m));
   // adresse canonique, partage et données structurées
   const title = (/<title>([^<]*)<\/title>/.exec(html) || [])[1] || 'GP Finances';
   const description = (/<meta name="description" content="([^"]*)"/.exec(html) || [])[1] || '';
