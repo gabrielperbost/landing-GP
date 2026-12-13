@@ -1,9 +1,18 @@
 {
   "profileUrl": "https://www.google.com/maps/place/Gabriel+PERBOST+-+GP+FINANCES+-+Courtage+en+pr%C3%AAts+%26+assurances/@48.8266378,2.2708441,17z/data=!4m8!3m7!1s0x47e67b4268d18555:0x77ce3efc101ceda2!8m2!3d48.8266378!4d2.2708441!9m1!1b1!16s%2Fg%2F11nvx_gz_z?hl=fr",
   "rating": 5,
-  "reviewCount": 32,
-  "verifiedAt": "2026-12-11",
+  "reviewCount": 33,
+  "verifiedAt": "2026-12-13",
   "reviews": [
+    {
+      "id": "pablo-maceira-2026-12",
+      "author": "pablo maceira",
+      "rating": 5,
+      "text": "Sérieux avec un échange direct et franc\nLa jeunesse est un atout et non un frein\nDynamique et proactif bravo et merci",
+      "excerpt": false,
+      "publishedAt": "2026-12",
+      "url": "https://www.google.com/maps/place/Gabriel+PERBOST+-+GP+FINANCES+-+Courtage+en+pr%C3%AAts+%26+assurances/@48.8266378,2.2708441,17z/data=!4m8!3m7!1s0x47e67b4268d18555:0x77ce3efc101ceda2!8m2!3d48.8266378!4d2.2708441!9m1!1b1!16s%2Fg%2F11nvx_gz_z?hl=fr"
+    },
     {
       "id": "jobic-de-calan-2026-12",
       "author": "Jobic de Calan",
