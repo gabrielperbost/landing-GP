@@ -5,7 +5,6 @@ import { GPF_CONTRAT_STATUTS, GPF_MOTIFS_REFUS, GPF_PRODUITS, GPF_STATUTS, GPF_S
 import { logActivity } from "@/lib/gpf/activityLog";
 import { addDays, closeAutoRelances, createTask } from "@/lib/gpf/tasks";
 import { notify } from "@/lib/gpf/notify";
-import { manquantPourSouscription } from "@/lib/gpf/conformite";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -49,11 +48,8 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     return NextResponse.json({ ok: false, error: "motif_refus_requis" }, { status: 400 });
   }
 
-  // Conformité : pas de souscription sans DER signé ni pièce d'identité.
-  if (body.statut === "en_cours_souscription" && before && before.statut !== "en_cours_souscription") {
-    const manquant = await manquantPourSouscription(before.client_id);
-    if (manquant.length) return NextResponse.json({ ok: false, error: "conformite_incomplete", manquant }, { status: 409 });
-  }
+  // Conformité : le DER signé et la pièce d'identité ne bloquent plus la souscription (demande du
+  // 16/12/2026) ; les dossiers incomplets restent signalés sur la page Conformité.
 
   const patch: Record<string, unknown> = { updated_at: new Date().toISOString() };
   for (const key of EDITABLE_FIELDS) if (key in body) patch[key] = body[key];

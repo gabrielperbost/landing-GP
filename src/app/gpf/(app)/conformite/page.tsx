@@ -60,7 +60,7 @@ export default function ConformitePage() {
         <>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             <Tuile label="Dossiers complets" valeur={`${r?.complets ?? 0} / ${r?.total ?? 0}`} accent="#2f9e6e" />
-            <Tuile label="Souscriptions bloquées" valeur={String(r?.bloques ?? 0)} accent={r?.bloques ? "#b3463f" : undefined} aide="DER ou pièce d'identité manquant" />
+            <Tuile label="Pièces manquantes" valeur={String(r?.bloques ?? 0)} accent={r?.bloques ? "#b3463f" : undefined} aide="DER ou pièce d'identité manquant" />
             <Tuile label="Recueils à refaire" valeur={String(r?.recueilsPerimes ?? 0)} accent={r?.recueilsPerimes ? "#c98a1f" : undefined} aide="Plus de 12 mois" />
             <Tuile label="Sans DER signé" valeur={String(r?.sansDer ?? 0)} />
           </div>
@@ -70,7 +70,7 @@ export default function ConformitePage() {
               onChange={setFiltre}
               items={[
                 ["tous", "Tous", data.lignes.length],
-                ["bloques", "Bloqués", r?.bloques],
+                ["bloques", "Pièces manquantes", r?.bloques],
                 ["perimes", "Recueil > 12 mois", r?.recueilsPerimes],
                 ["incomplets", "Incomplets", (r?.total ?? 0) - (r?.complets ?? 0)],
                 ["complets", "Complets", r?.complets]
@@ -105,7 +105,7 @@ export default function ConformitePage() {
                       {frDate(l.recueilDate) ?? "—"}
                     </td>
                     <td className={tdCls}>
-                      {l.bloque ? <span className="text-[11px] text-[#b3463f]">Souscription bloquée</span> : l.aSigner ? <span className="text-[11px] text-[#c98a1f]">{l.aSigner} à signer</span> : null}
+                      {l.bloque ? <span className="text-[11px] text-[#b3463f]">DER ou pièce d’identité manquant</span> : l.aSigner ? <span className="text-[11px] text-[#c98a1f]">{l.aSigner} à signer</span> : null}
                     </td>
                   </tr>
                 ))}
