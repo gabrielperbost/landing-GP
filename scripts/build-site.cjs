@@ -173,6 +173,8 @@ for (const [name, route] of Object.entries(ROUTES)) {
     if (html.includes('<section class="final-section">')) html = html.replace('<section class="final-section">', bloc + '<section class="final-section">');
     else errors.push(`${name}: bloc final introuvable pour les guides`);
   }
+  // Accueil -> balise de vérification du profil d'entreprise ChatGPT (OpenAI Business).
+  if (name === 'index') html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="business-profile-verification" content="SjKNc01REIti3UM3MGh12jNj7d3kkgUIVa98MFPlajI">');
   // Accueil -> 3 derniers articles (les actualités de la veille profitent ainsi de la force de la page d'accueil).
   if (name === 'index' && ARTICLES.length) {
     const latest = [...ARTICLES].sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || ''))).slice(0, 3);
