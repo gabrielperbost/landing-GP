@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 
 type Etape = { jour: number; sujet: string; corps: string };
 const DECLENCHEURS = ["nouveau_lead", "nrp", "devis_envoye"];
+const SOURCES = ["CompareTonAssuranceDePret"];
 
 const nettoyer = (etapes: unknown): Etape[] =>
   (Array.isArray(etapes) ? etapes : [])
@@ -20,7 +21,8 @@ export async function POST(request: NextRequest) {
   if (!(await hasValidGpfSession())) return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
   const body = await request.json().catch(() => null);
   if (!body?.nom?.trim() || !DECLENCHEURS.includes(body.declencheur)) return NextResponse.json({ ok: false, error: "parametres_invalides" }, { status: 400 });
-  const row = { nom: body.nom.trim(), declencheur: body.declencheur, etapes: nettoyer(body.etapes) };
+  const source = typeof body.source === "string" && SOURCES.includes(body.source) ? body.source : null;
+  const row = { nom: body.nom.trim(), declencheur: body.declencheur, etapes: nettoyer(body.etapes), source };
   const q = body.id ? supabaseAdmin.from("gpf_sequences").update(row).eq("id", body.id) : supabaseAdmin.from("gpf_sequences").insert(row);
   const { error } = await q;
   if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });

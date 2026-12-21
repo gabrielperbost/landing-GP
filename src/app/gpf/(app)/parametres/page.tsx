@@ -79,6 +79,8 @@ export default function ParametresPage() {
         {ligne("Données de santé", "Aucune catégorie prévue, aucun stockage")}
       </Carte>
 
+      <AlertesTelephone />
+
       <NotificationsNavigateur />
 
       <Carte titre="Sauvegardes">
@@ -182,6 +184,131 @@ function NotificationsNavigateur() {
         >
           {actif ? "Activées" : "Activer"}
         </button>
+      </div>
+    </Carte>
+  );
+}
+
+/** Clé publique VAPID (base64url) → octets attendus par PushManager.subscribe. */
+function octetsCle(cle: string) {
+  const b = atob((cle + "=".repeat((4 - (cle.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(b, (c) => c.charCodeAt(0));
+}
+
+/**
+ * Alertes push sur le téléphone (Web Push) : une notification arrive à chaque nouveau prospect,
+ * même quand GPF est fermé. Sur iPhone, GPF doit d'abord être ajouté à l'écran d'accueil.
+ */
+function AlertesTelephone() {
+  const [etat, setEtat] = useState<"chargement" | "indisponible" | "iphone" | "inactif" | "actif">("chargement");
+  const [occupe, setOccupe] = useState(false);
+  const [info, setInfo] = useState<string | null>(null);
+  const [appareils, setAppareils] = useState<number | null>(null);
+
+  useEffect(() => {
+    (async () => {
+      const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent);
+      const installe = window.matchMedia?.("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
+      if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+        setEtat(iphone && !installe ? "iphone" : "indisponible");
+        return;
+      }
+      const r = await fetch("/api/gpf/push").then((x) => x.json()).catch(() => null);
+      if (typeof r?.appareils === "number") setAppareils(r.appareils);
+      const reg = await navigator.serviceWorker.getRegistration("/gpf/");
+      const abo = await reg?.pushManager.getSubscription();
+      setEtat(abo ? "actif" : "inactif");
+    })().catch(() => setEtat("indisponible"));
+  }, []);
+
+  const tester = async (endpoint: string) => {
+    const r = await fetch("/api/gpf/push", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ test: true, endpoint }) }).then((x) => x.json()).catch(() => null);
+    setInfo(r?.ok ? "Alerte de test envoyée : elle doit apparaître dans quelques secondes." : "L'alerte de test n'est pas partie. Réessayez dans un instant.");
+  };
+
+  const activer = async () => {
+    setOccupe(true);
+    setInfo(null);
+    try {
+      const permission = await window.Notification.requestPermission();
+      if (permission !== "granted") {
+        setInfo("Autorisation refusée. Sur iPhone : Réglages > Notifications > GPF.");
+        return;
+      }
+      const reg = await navigator.serviceWorker.register("/gpf/sw.js", { scope: "/gpf/" });
+      await navigator.serviceWorker.ready;
+      const cle = await fetch("/api/gpf/push").then((x) => x.json());
+      if (!cle?.publicKey) throw new Error(cle?.error ?? "cle");
+      const abo = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octetsCle(cle.publicKey) }));
+      const appareil = /iPhone/.test(navigator.userAgent) ? "iPhone" : /iPad/.test(navigator.userAgent) ? "iPad" : /Android/.test(navigator.userAgent) ? "Android" : /Mac/.test(navigator.userAgent) ? "Mac" : "Ordinateur";
+      const r = await fetch("/api/gpf/push", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ abonnement: abo.toJSON(), appareil }) });
+      if (!r.ok) throw new Error("enregistrement");
+      setEtat("actif");
+      setAppareils((n) => (n ?? 0) + 1);
+      await tester(abo.endpoint);
+    } catch (e) {
+      setInfo(`Activation impossible (${e instanceof Error ? e.message : "erreur"}).`);
+    } finally {
+      setOccupe(false);
+    }
+  };
+
+  const desactiver = async () => {
+    setOccupe(true);
+    try {
+      const reg = await navigator.serviceWorker.getRegistration("/gpf/");
+      const abo = await reg?.pushManager.getSubscription();
+      if (abo) {
+        await fetch("/api/gpf/push", { method: "DELETE", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: abo.endpoint }) });
+        await abo.unsubscribe();
+      }
+      setEtat("inactif");
+      setInfo(null);
+    } finally {
+      setOccupe(false);
+    }
+  };
+
+  const envoyerTest = async () => {
+    const reg = await navigator.serviceWorker.getRegistration("/gpf/");
+    const abo = await reg?.pushManager.getSubscription();
+    if (abo) await tester(abo.endpoint);
+  };
+
+  return (
+    <Carte titre="Alertes sur ce téléphone">
+      <div className="px-4 py-3 flex items-center justify-between gap-4">
+        <div>
+          <div className="text-sm text-[var(--gpf-ink)]">Alerte à chaque nouveau prospect</div>
+          <div className="text-xs text-[var(--gpf-muted)]">
+            Simulation sur le comparateur, demande de rappel, nouveau lead : une notification arrive sur cet appareil, même quand GPF est fermé.
+            {appareils ? ` ${appareils} appareil${appareils > 1 ? "s" : ""} abonné${appareils > 1 ? "s" : ""}.` : ""}
+          </div>
+          {etat === "iphone" ? (
+            <div className="text-xs text-[var(--gpf-ink)] mt-2 leading-relaxed">
+              Sur iPhone, ajoutez d&apos;abord GPF à l&apos;écran d&apos;accueil : dans Safari, touchez <strong>Partager</strong> puis <strong>« Sur l&apos;écran d&apos;accueil »</strong>.
+              Ouvrez ensuite GPF depuis son icône, revenez dans Paramètres et touchez « Activer ».
+            </div>
+          ) : null}
+          {etat === "indisponible" ? <div className="text-xs text-[#b3463f] mt-1">Ce navigateur ne gère pas les alertes push.</div> : null}
+          {info ? <div className="text-xs text-[var(--gpf-ink)] mt-1">{info}</div> : null}
+        </div>
+        {etat === "inactif" || etat === "actif" ? (
+          <div className="flex flex-col gap-2 shrink-0">
+            <button
+              onClick={etat === "actif" ? desactiver : activer}
+              disabled={occupe}
+              className={`rounded-full px-4 py-2 text-xs font-semibold disabled:opacity-50 ${etat === "actif" ? "bg-[#2f9e6e] text-white" : "bg-[#CDAA5A] text-[#071c2c]"}`}
+            >
+              {occupe ? "…" : etat === "actif" ? "Activées" : "Activer"}
+            </button>
+            {etat === "actif" ? (
+              <button onClick={envoyerTest} className="rounded-full border border-[var(--gpf-border)] px-4 py-2 text-xs font-semibold text-[var(--gpf-ink)]">
+                Tester
+              </button>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </Carte>
   );

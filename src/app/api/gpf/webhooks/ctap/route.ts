@@ -3,7 +3,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { ingererLead } from "@/lib/gpf/leads";
 import { notify } from "@/lib/gpf/notify";
 import { addHours, createTask } from "@/lib/gpf/tasks";
-import { signatureCtapValide } from "@/lib/gpf/ctap";
+import { ETAPES_CTAP, signatureCtapValide } from "@/lib/gpf/ctap";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,6 +39,7 @@ export async function POST(request: NextRequest) {
   }
   if (body.type === "simulation") return simulation(body);
   if (body.type === "demande") return demande(body);
+  if (body.type === "etape") return etape(body);
   return refus(400, "type");
 }
 
@@ -119,4 +120,17 @@ async function demande(body: Record<string, unknown>) {
     await notify("nouveau_lead", `${label} : ${nom}`, SOURCE, `/gpf/contacts/${data.client_id}`);
   }
   return NextResponse.json({ ok: true, client_id: data.client_id });
+}
+
+/* ---------- Entonnoir anonyme : +1 au compteur du jour de l'étape atteinte ---------- */
+
+async function etape(body: Record<string, unknown>) {
+  const nom = typeof body.etape === "string" ? body.etape : "";
+  const rang = ETAPES_CTAP.findIndex((e) => e.etape === nom);
+  const jour = typeof body.jour === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.jour) ? body.jour : null;
+  const parcours = typeof body.parcours === "string" && /^[a-z_]{1,20}$/.test(body.parcours) ? body.parcours : "inconnu";
+  if (rang < 0 || !jour) return refus(400, "champs");
+  const { error } = await supabaseAdmin.rpc("ctap_entonnoir_compter", { p_jour: jour, p_parcours: parcours, p_etape: nom, p_rang: ETAPES_CTAP[rang].rang });
+  if (error) return refus(500, "enregistrement");
+  return NextResponse.json({ ok: true });
 }

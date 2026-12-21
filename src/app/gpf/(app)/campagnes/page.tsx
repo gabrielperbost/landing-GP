@@ -11,7 +11,9 @@ import { GPF_PRODUIT_LABEL, GPF_PRODUITS, GPF_PROVENANCES, GPF_SCORE_LABEL, GPF_
 type Filtres = { type?: string; produit?: string; sansProduit?: string; statut?: string; source?: string; score?: string; creeDepuisJours?: number; inactifDepuisJours?: number; avecEmail?: boolean };
 type Campagne = { id: string; nom: string; filtres: Filtres; sujet: string; corps: string; statut: "brouillon" | "en_cours" | "envoyee" | "annulee"; nb_destinataires: number; nb_envoyes: number; nb_erreurs: number; created_at: string; lancee_at: string | null };
 type Etape = { jour: number; sujet: string; corps: string };
-type Sequence = { id: string; nom: string; declencheur: "nouveau_lead" | "nrp" | "devis_envoye"; actif: boolean; etapes: Etape[]; created_at: string; stats: { envoyes: number; erreurs: number } };
+type Sequence = { id: string; nom: string; declencheur: "nouveau_lead" | "nrp" | "devis_envoye"; actif: boolean; source?: string | null; etapes: Etape[]; created_at: string; stats: { envoyes: number; erreurs: number } };
+/** Contacts concernés par une séquence : tous (hors sources dédiées) ou les seuls prospects d'une source. */
+const SOURCES_SEQUENCE: Record<string, string> = { "": "Tous les contacts (sauf prospects du comparateur)", CompareTonAssuranceDePret: "Prospects du comparateur d'assurance de prêt" };
 type Onglet = "segments" | "campagnes" | "sequences";
 
 const STATUT: Record<Campagne["statut"], [string, string]> = { brouillon: ["Brouillon", "#8a8f98"], en_cours: ["Envoi en cours", "#c98a1f"], envoyee: ["Envoyée", "#2f9e6e"], annulee: ["Annulée", "#b3463f"] };
@@ -385,7 +387,10 @@ function Sequences({ liste, onChange }: { liste: Sequence[]; onChange: () => voi
             {liste.map((s) => (
               <tr key={s.id}>
                 <td className={tdCls}>{s.nom}</td>
-                <td className={tdCls}>{DECLENCHEUR[s.declencheur]}</td>
+                <td className={tdCls}>
+                  {DECLENCHEUR[s.declencheur]}
+                  {s.source ? <div className="text-[11px] text-[var(--gpf-muted)]">{SOURCES_SEQUENCE[s.source] ?? s.source}</div> : null}
+                </td>
                 <td className={tdNum}>{s.etapes.length} (J{s.etapes.map((e) => e.jour).join(", J")})</td>
                 <td className={tdNum}>{s.stats.envoyes}{s.stats.erreurs ? ` (${s.stats.erreurs} erreur(s))` : ""}</td>
                 <td className={tdCls}>
@@ -421,6 +426,21 @@ function Sequences({ liste, onChange }: { liste: Sequence[]; onChange: () => voi
                 ))}
               </select>
             </Field>
+            <Field label="Contacts concernés">
+              <select className={inputCls} value={edit.source ?? ""} onChange={(e) => setEdit({ ...edit, source: e.target.value || null })}>
+                {Object.entries(SOURCES_SEQUENCE).map(([k, v]) => (
+                  <option key={k} value={k}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            {edit.source === "CompareTonAssuranceDePret" ? (
+              <p className="text-xs text-[var(--gpf-muted)]">
+                Envoyés depuis l&apos;adresse du comparateur (contact@comparetonassurancedepret.com), à ses couleurs, avec votre téléphone, les mentions légales et le lien de
+                désabonnement ajoutés automatiquement. {"{prenom}"} et {"{nom}"} sont remplacés.
+              </p>
+            ) : null}
             {etapes.map((e, i) => (
               <div key={i} className="rounded-lg border border-[var(--gpf-border)] p-3 flex flex-col gap-2">
                 <div className="flex items-center gap-2">
