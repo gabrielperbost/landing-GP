@@ -1,10 +1,9 @@
-import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
 import { ingererLead } from "@/lib/gpf/leads";
 import { notify } from "@/lib/gpf/notify";
 import { addHours, createTask } from "@/lib/gpf/tasks";
-import { egalConstant } from "@/lib/gpf/webhooks";
+import { signatureCtapValide } from "@/lib/gpf/ctap";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,20 +26,11 @@ const COLONNES = [
 const txt = (v: unknown, max: number) => (typeof v === "string" && v.trim() && v.length <= max ? v.trim() : null);
 const refus = (status: number, error: string) => NextResponse.json({ ok: false, error }, { status });
 
-function signatureValide(request: NextRequest, brut: string) {
-  const cle = process.env.CTAP_CRM_SECRET?.trim();
-  if (!cle) return false;
-  const ts = request.headers.get("x-ctap-timestamp") ?? "";
-  if (!/^\d{13}$/.test(ts) || Math.abs(Date.now() - Number(ts)) > 5 * 60_000) return false;
-  const attendu = "sha256=" + crypto.createHmac("sha256", cle).update(`${ts}.${brut}`).digest("hex");
-  return egalConstant(request.headers.get("x-ctap-signature") ?? "", attendu);
-}
-
 export async function POST(request: NextRequest) {
   if (!process.env.CTAP_CRM_SECRET?.trim()) return refus(503, "non_configure");
   const brut = await request.text();
   if (Buffer.byteLength(brut) > 256_000) return refus(413, "taille");
-  if (!signatureValide(request, brut)) return refus(401, "signature");
+  if (!signatureCtapValide(request, brut)) return refus(401, "signature");
   let body: Record<string, unknown>;
   try {
     body = JSON.parse(brut);
