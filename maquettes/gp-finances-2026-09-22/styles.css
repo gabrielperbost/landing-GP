@@ -288,3 +288,8 @@ dialog{padding:0;color:var(--ink);border:1px solid var(--border);box-shadow:0 25
 .conseils-videos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:1000px){.conseils-grid,.conseils-videos{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.conseils-featured,.conseils-grid,.conseils-videos{grid-template-columns:1fr}.conseils-featured .is-lead{grid-row:auto}.conseils-featured .is-lead strong{font-size:24px}.conseils-nav{top:70px}.conseils-cat-head{flex-direction:column;gap:0}}
+/* Rubrique Actualités : dossier (ex. budget 2027) et encadré de mise à jour en tête d'article */
+.actu-dossier .conseils-cat-head{margin-top:32px}.actu-dossier-intro{max-width:780px;margin:0 0 20px;font-size:16px;line-height:1.65;color:#4d6177}.actu-dossier-more{margin-top:16px}
+.article-notice{margin:8px 0 22px}.article-notice p{margin:6px 0 0}
+.actu-lead-list{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:10px}.actu-lead-list li{position:relative;padding-left:20px;color:#e6eaef;font-size:15px;line-height:1.45}.actu-lead-list li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1px;background:var(--gold-light)}
+@media(max-width:700px){.actu-lead-list{display:none}}

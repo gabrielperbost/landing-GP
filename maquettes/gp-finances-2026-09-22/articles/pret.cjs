@@ -117,6 +117,7 @@ module.exports = [
 },
 {
   slug: 'hausse-taux-credit-immobilier-assurance-emprunteur',
+  kind: 'actualite',
   service: 'assurance-emprunteur',
   published: true,
   title: 'Assurance emprunteur : les taux remontent, votre assurance de prêt peut compenser',

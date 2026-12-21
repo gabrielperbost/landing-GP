@@ -14,6 +14,14 @@
   "confidentialite": "/politique-de-confidentialite",
   "partenaires": "/partenaires",
   "conseils": "/conseils",
+  "conseil-budget-2027-adopte-ce-qui-change-pour-vous": "/conseils/budget-2027-adopte-ce-qui-change-pour-vous",
+  "conseil-abattement-10-retraites-1000-euros-adopte-budget-2027": "/conseils/abattement-10-retraites-1000-euros-adopte-budget-2027",
+  "conseil-impot-2027-bareme-tranches-revenus-2026": "/conseils/impot-2027-bareme-tranches-revenus-2026",
+  "conseil-don-familial-2027-70000-euros-taux-6-pourcent": "/conseils/don-familial-2027-70000-euros-taux-6-pourcent",
+  "conseil-assurance-vie-budget-2027-ce-qui-change": "/conseils/assurance-vie-budget-2027-ce-qui-change",
+  "conseil-indemnites-journalieres-ald-accident-travail-imposables-2027": "/conseils/indemnites-journalieres-ald-accident-travail-imposables-2027",
+  "conseil-ptz-2027-moins-de-35-ans-ancien-naissance": "/conseils/ptz-2027-moins-de-35-ans-ancien-naissance",
+  "conseil-comptes-inactifs-assurance-vie-oubliee-prelevement-40-ciclade": "/conseils/comptes-inactifs-assurance-vie-oubliee-prelevement-40-ciclade",
   "conseil-changer-assurance-de-pret-loi-lemoine": "/conseils/changer-assurance-de-pret-loi-lemoine",
   "conseil-capital-initial-ou-capital-restant-du": "/conseils/capital-initial-ou-capital-restant-du",
   "conseil-hausse-taux-credit-immobilier-assurance-emprunteur": "/conseils/hausse-taux-credit-immobilier-assurance-emprunteur",
@@ -56,5 +64,6 @@
   "conseil-assurance-vie-abattement-152500-100000-senat-budget-2027": "/conseils/assurance-vie-abattement-152500-100000-senat-budget-2027",
   "conseil-abattement-10-retraites-plafond-1000-senat-budget-2027": "/conseils/abattement-10-retraites-plafond-1000-senat-budget-2027",
   "conseil-fonds-euros-ou-unites-de-compte-differences": "/conseils/fonds-euros-ou-unites-de-compte-differences",
-  "conseil-fonds-euros-bonus-fin-annee-2026-vigilance-acpr": "/conseils/fonds-euros-bonus-fin-annee-2026-vigilance-acpr"
+  "conseil-fonds-euros-bonus-fin-annee-2026-vigilance-acpr": "/conseils/fonds-euros-bonus-fin-annee-2026-vigilance-acpr",
+  "actualites": "/actualites"
 }

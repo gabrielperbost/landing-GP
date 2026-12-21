@@ -264,13 +264,14 @@ module.exports = [
 },
 {
   slug: 'mutuelle-hausse-2027-comment-ne-pas-la-subir',
+  kind: 'actualite',
   service: 'mutuelle',
   published: true,
   title: 'Mutuelle : jusqu’à 8 % de hausse annoncée pour 2027, comment ne pas la subir',
   seoTitle: 'Mutuelle : jusqu’à 8 % de hausse prévue en 2027',
   description: 'Après cinq années de hausses successives, les cotisations des mutuelles devraient encore augmenter nettement en 2027. Vous n’êtes pas obligé de l’accepter sans rien faire.',
   readMinutes: 6,
-  updated: '2026-10-08',
+  updated: '2026-12-21',
   intro: 'Après cinq années de hausses successives, les cotisations des mutuelles devraient encore augmenter nettement en 2027. Bonne nouvelle : vous n’êtes pas obligé de l’accepter sans rien faire.',
   sections: [
     { h2: 'Une hausse qui ne faiblit pas', html: `
@@ -289,8 +290,12 @@ module.exports = [
 <li><strong>Le vieillissement de la population</strong>, qui fait croître les dépenses de santé.</li>
 <li><strong>Le transfert de certains remboursements</strong> de l’Assurance maladie vers les complémentaires.</li>
 <li><strong>Le coût des innovations médicales</strong> et du dispositif 100 % santé (lunettes, aides auditives, prothèses dentaires sans reste à charge).</li>
-<li><strong>Une taxe de 2,05 %</strong> sur les cotisations des complémentaires, créée par le budget de la Sécurité sociale pour 2026.</li>
+<li><strong>Une taxe de 2,05 %</strong> sur les cotisations des complémentaires, créée par le budget de la Sécurité sociale pour 2026 et reconduite en 2027.</li>
 </ul>` },
+    { h2: 'Ce que change le budget de la Sécurité sociale pour 2027', html: `
+<p>Le budget de la Sécurité sociale pour 2027, adopté le 18 décembre 2026, <strong>reconduit pour un an</strong> la contribution exceptionnelle demandée aux complémentaires santé. Elle doit rapporter 1,1 milliard d’euros en 2027, et n’est prévue que pour cette année.</p>
+<p>Le même budget compte sur des économies qui touchent aussi les complémentaires : des hausses du ticket modérateur décidées en 2026, dont l’effet atteint 1,2 milliard d’euros en 2027, et environ 0,7 milliard d’euros de baisses de remboursement et de transferts vers les complémentaires. Ce que l’Assurance maladie ne rembourse plus, votre mutuelle le prend en charge, et le répercute tôt ou tard dans ses tarifs.</p>
+<p>Le point complet sur le budget 2027 : <a href="conseil-budget-2027-adopte-ce-qui-change-pour-vous.html">Budget 2027 adopté : ce qui change pour vous</a>.</p>` },
     { h2: 'Vous pouvez changer de mutuelle à tout moment', html: `
 <p>Beaucoup l’ignorent encore : depuis décembre 2020, vous pouvez résilier votre mutuelle à tout moment après un an de contrat, sans frais et sans justification. La résiliation prend effet un mois après la demande, et votre nouvel assureur peut s’occuper des démarches.</p>
 <p>C’est une vraie opportunité au moment où tombe l’avis d’échéance, en général entre octobre et décembre.</p>` },
@@ -313,7 +318,7 @@ module.exports = [
 </ul>` }
   ],
   faq: [
-    { q: 'Pourquoi les cotisations des mutuelles augmentent-elles autant ?', a: 'Plusieurs facteurs se cumulent : le vieillissement de la population, le transfert de certains remboursements vers les complémentaires, le coût des innovations médicales et une nouvelle taxe de 2,05 % créée par le budget de la Sécurité sociale pour 2026.' },
+    { q: 'Pourquoi les cotisations des mutuelles augmentent-elles autant ?', a: 'Plusieurs facteurs se cumulent : le vieillissement de la population, le transfert de certains remboursements vers les complémentaires, le coût des innovations médicales et une taxe de 2,05 % créée par le budget de la Sécurité sociale pour 2026, reconduite en 2027.' },
     { q: 'De combien les mutuelles ont-elles augmenté depuis 2023 ?', a: 'Entre début 2023 et 2026, une cotisation de 100 euros par mois est passée à environ 125 euros, selon la Mutualité française. Une nouvelle hausse de 7 à 8,3 % est prévue pour 2027.' },
     { q: 'Puis-je changer de mutuelle dès que mon avis d’échéance arrive ?', a: 'Oui, et même sans attendre cette date : depuis décembre 2020, vous pouvez résilier à tout moment après un an de contrat, sans frais ni justification.' },
     { q: 'Les retraités paient-ils plus cher que les salariés ?', a: 'Oui, en général. Les salariés bénéficient d’une mutuelle d’entreprise financée au moins pour moitié par l’employeur, alors que les retraités et les indépendants paient seuls l’intégralité de leur cotisation.' }
@@ -321,6 +326,7 @@ module.exports = [
   cta: { kind: 'call', project: 'Mutuelle', label: 'Comparer mon contrat', text: 'Envoyez-moi votre avis d’échéance : je compare votre contrat actuel avec les offres du marché, à garanties équivalentes ou mieux adaptées à vos besoins.' },
   sources: [
     { label: 'MoneyVox : mutuelles santé, des hausses de tarifs entre 4 et 10 % en 2027 selon Fact & Figures et Addactis', url: 'https://www.moneyvox.fr/assurance/actualites/110539/mutuelles-sante-des-hausses-de-tarifs-entre-4-et-10-en-2027-selon-fact-figures-et-addactis' },
+    { label: 'Assemblée nationale : projet de loi de financement de la sécurité sociale pour 2027, texte adopté le 18 décembre 2026 (T.A. n° 412, article 17 et rapport annexé)', url: 'https://www.assemblee-nationale.fr/dyn/17/textes/l17t0412_texte-adopte-seance' },
     { label: 'Public Sénat : complémentaires santé, la hausse des tarifs pour 2026 est-elle illégale ?', url: 'https://www.publicsenat.fr/actualites/politique/complementaires-sante-la-hausse-des-tarifs-pour-2026-est-elle-illegale' }
   ],
   related: ['mutuelle-comment-choisir-niveau-de-garanties', 'mutuelle-changer-resiliation-infra-annuelle']

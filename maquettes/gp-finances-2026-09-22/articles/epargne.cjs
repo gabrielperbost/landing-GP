@@ -126,6 +126,7 @@ module.exports = [
 },
 {
   slug: 'per-loi-de-finances-2026-changements',
+  kind: 'actualite',
   service: 'per',
   published: true,
   title: 'PER : ce que la loi de finances 2026 a changé, et pourquoi c’est le moment d’y penser',
@@ -297,6 +298,7 @@ module.exports = [
 },
 {
   slug: 'assurance-vie-collecte-record-2026',
+  kind: 'actualite',
   service: 'assurance-vie',
   published: true,
   title: 'Assurance-vie : pourquoi les Français n’y ont jamais autant placé',

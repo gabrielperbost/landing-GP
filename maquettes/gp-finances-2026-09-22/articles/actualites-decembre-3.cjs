@@ -6,6 +6,7 @@
 module.exports = [
 {
   slug: 'fonds-euros-bonus-fin-annee-2026-vigilance-acpr',
+  kind: 'actualite',
   service: 'assurance-vie',
   published: true,
   title: 'Fonds en euros boostés : les bonus de fin d’année 2026, et pourquoi l’ACPR appelle à la vigilance',

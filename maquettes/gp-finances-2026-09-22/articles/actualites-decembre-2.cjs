@@ -5,13 +5,15 @@
 module.exports = [
 {
   slug: 'abattement-10-retraites-plafond-1000-senat-budget-2027',
+  kind: 'actualite',
   service: 'per',
   published: true,
   title: 'Retraités : le Sénat vote un abattement de 10 % plafonné à 1 000 €. Ce que cela changerait pour vos impôts',
   seoTitle: 'Abattement de 10 % des retraités plafonné à 1 000 € : le vote du Sénat',
   description: 'Budget 2027 : le Sénat a voté un plafond de 1 000 € par foyer pour l’abattement de 10 % sur les pensions, contre 4 439 € aujourd’hui. Qui serait concerné, combien, et l’effet sur la rente d’un PER.',
   readMinutes: 6,
-  updated: '2026-12-07',
+  updated: '2026-12-21',
+  notice: '<strong>Mise à jour du 21 décembre 2026 :</strong> c’est adopté. La loi de finances pour 2027, adoptée le 18 décembre 2026, retient le plafond de 1 000 € par foyer dès l’imposition des revenus de 2026, avec un filet pour les retraités qui ne payaient pas d’impôt. Tous les détails, avec des exemples chiffrés : <a href="conseil-abattement-10-retraites-1000-euros-adopte-budget-2027.html">Retraités : l’abattement de 10 % plafonné à 1 000 € est adopté</a>.',
   intro: 'Le 24 novembre 2026, lors de l’examen du budget 2027, le Sénat a voté un plafond de 1 000 € par foyer pour l’abattement de 10 % appliqué aux pensions de retraite. Aujourd’hui, ce plafond est de 4 439 €. La mesure n’est pas définitive, mais elle concernerait une grande partie des retraités imposables, ainsi que ceux qui toucheront une rente de PER.',
   sections: [
     { h2: 'L’abattement de 10 % aujourd’hui', html: `
@@ -44,9 +46,9 @@ module.exports = [
 <p>Cela ne change pas l’intérêt principal du PER, qui est la déduction des versements aujourd’hui, à votre taux d’imposition actuel. Mais c’est un élément de plus à prendre en compte au moment de choisir entre capital et rente : voir notre article <a href="conseil-per-sortie-capital-rente-deblocage.html">Sortie du PER : capital ou rente ?</a></p>` }
   ],
   faq: [
-    { q: 'L’abattement de 10 % sur les retraites est-il supprimé ?', a: 'Non. Le Sénat a rejeté sa suppression. Il a voté un plafond de 1 000 € par foyer au lieu de 4 439 €, mais la mesure n’est pas définitive.' },
+    { q: 'L’abattement de 10 % sur les retraites est-il supprimé ?', a: 'Non. Le Sénat a rejeté sa suppression et voté un plafond de 1 000 € par foyer au lieu de 4 439 €. Ce plafond a été retenu dans la loi de finances pour 2027, adoptée le 18 décembre 2026.' },
     { q: 'À partir de quel montant de pension serais-je concerné ?', a: 'Avec un plafond de 1 000 €, dès 10 000 € de pensions par an pour le foyer. Avec la version du gouvernement (3 000 €), à partir de 30 000 €.' },
-    { q: 'Quand la mesure s’appliquerait-elle ?', a: 'Seulement si elle figure dans la loi de finances définitive pour 2027. L’année de revenus concernée sera fixée par ce texte final.' },
+    { q: 'Quand la mesure s’applique-t-elle ?', a: 'Dès l’imposition des revenus de 2026, déclarés au printemps 2027. Les foyers qui percevaient déjà une pension en 2025 et dont l’impôt sur les revenus de 2025 était inférieur à 61 € conservent l’ancien abattement pour cette année.' },
     { q: 'La rente de mon PER est-elle concernée ?', a: 'Oui, si elle provient de versements que vous avez déduits : elle est imposée comme une pension et partage le même abattement plafonné. La sortie en capital ne bénéficie pas de cet abattement et n’est donc pas concernée.' }
   ],
   cta: { kind: 'call', project: 'PER', label: 'Faire le point sur ma retraite', text: 'Un échange pour estimer l’effet de cette mesure sur vos revenus de retraite et sur la sortie de votre PER.' },
@@ -55,7 +57,7 @@ module.exports = [
     { label: 'Sénat : amendement n° I-212 au projet de loi de finances pour 2027', url: 'https://www.senat.fr/enseance/2026-2027/155/Amdt_I-212.html' },
     { label: 'LégiFiscal : « PLF 2027 : le Sénat plafonne l’abattement de 10 % des retraités à 1 000 € » (25 novembre 2026)', url: 'https://www.legifiscal.fr/actualites-fiscales/4745-plf-2027-senat-plafonne-abattement-10-retraites-1000.html' }
   ],
-  related: ['per-sortie-capital-rente-deblocage', 'per-impots-combien-economiser', 'plafond-per-2027-pass-48900']
+  related: ['abattement-10-retraites-1000-euros-adopte-budget-2027', 'per-sortie-capital-rente-deblocage', 'per-impots-combien-economiser']
 },
 {
   slug: 'fonds-euros-ou-unites-de-compte-differences',

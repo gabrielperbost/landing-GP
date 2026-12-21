@@ -120,14 +120,22 @@ if (ARTICLES.length) {
     ARTICLE_BY_NAME.set('conseil-' + a.slug, a);
   }
 }
+// Rubrique « Actualités » : page /actualites dès qu'un article publié est marqué kind:'actualite' (les articles restent sous /conseils/…).
+const HAS_ACTU = ARTICLES.some(a => a.kind === 'actualite');
+if (HAS_ACTU) {
+  ROUTES.actualites = '/actualites';
+  SEO.actualites = ['Actualités : budget 2027, épargne, retraite, impôts | GP Finances', 'Les actualités qui changent votre épargne, votre retraite, vos impôts et vos assurances : budget 2027, assurance-vie, PER, prévoyance, prêt immobilier. Vérifiées sur les textes officiels.'];
+  NAMES.actualites = 'Actualités';
+}
 const OG_KEYS = new Set(['assurance-vie', 'per', 'assurance-emprunteur', 'prevoyance', 'mutuelle', 'regroupement-credits']);
 const articleSchemas = (a, route) => [
-  JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.updated, dateModified: a.updated,
+  JSON.stringify({ '@context': 'https://schema.org', '@type': a.kind === 'actualite' ? 'NewsArticle' : 'Article', headline: a.title, description: a.description, datePublished: a.updated, dateModified: a.updated,
     author: { '@type': 'Person', name: 'Gabriel Perbost', jobTitle: 'Courtier indépendant', url: ORIGIN + '/nous-trouver' },
     publisher: { '@type': 'Organization', name: 'GP Finances', url: ORIGIN }, mainEntityOfPage: ORIGIN + route,
     image: [ORIGIN + '/site/assets/og-' + (OG_KEYS.has(a.service) ? a.service : 'site') + '.jpg', ORIGIN + '/site/assets/gabriel-perbost.jpeg'], inLanguage: 'fr-FR' }),
   JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Accueil', item: ORIGIN + '/' }, { '@type': 'ListItem', position: 2, name: 'Conseils', item: ORIGIN + '/conseils' },
+    { '@type': 'ListItem', position: 1, name: 'Accueil', item: ORIGIN + '/' },
+    a.kind === 'actualite' ? { '@type': 'ListItem', position: 2, name: 'Actualités', item: ORIGIN + '/actualites' } : { '@type': 'ListItem', position: 2, name: 'Conseils', item: ORIGIN + '/conseils' },
     { '@type': 'ListItem', position: 3, name: a.title, item: ORIGIN + route }] })
 ];
 // Données structurées du cabinet (invisibles à l'écran) : agence d'assurance locale, zone desservie, services, ORIAS.
@@ -178,7 +186,7 @@ for (const [name, route] of Object.entries(ROUTES)) {
   // Accueil -> 3 derniers articles (les actualités de la veille profitent ainsi de la force de la page d'accueil).
   if (name === 'index' && ARTICLES.length) {
     const latest = [...ARTICLES].sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || ''))).slice(0, 3);
-    const bloc = `<section class="section product-guides" id="actualites"><div class="container"><div class="section-heading"><p class="eyebrow"><span></span>Actualités</p><h2>Nos derniers articles</h2></div><div class="guide-grid">${latest.map(a => `<a class="guide-card" href="/conseils/${a.slug}"><span class="small-caps">${CAT_NAME[a.service] || 'Conseil'} · ${a.readMinutes ? a.readMinutes + ' min de lecture' : 'Guide'}</span><strong>${a.title}</strong><p>${a.description}</p><span class="text-link">Lire l’article →</span></a>`).join('')}</div><p class="conseils-more"><a class="button button-outline" href="/conseils">Tous nos conseils →</a></p></div></section>`;
+    const bloc = `<section class="section product-guides" id="actualites"><div class="container"><div class="section-heading"><p class="eyebrow"><span></span>Actualités</p><h2>Nos derniers articles</h2></div><div class="guide-grid">${latest.map(a => `<a class="guide-card" href="/conseils/${a.slug}"><span class="small-caps">${a.label || CAT_NAME[a.service] || 'Conseil'} · ${a.readMinutes ? a.readMinutes + ' min de lecture' : 'Guide'}</span><strong>${a.title}</strong><p>${a.description}</p><span class="text-link">Lire l’article →</span></a>`).join('')}</div><p class="conseils-more">${HAS_ACTU ? '<a class="button button-outline" href="/actualites">Toutes les actualités →</a> ' : ''}<a class="button button-outline" href="/conseils">Tous nos conseils →</a></p></div></section>`;
     if (html.includes('<section class="final-section">')) html = html.replace('<section class="final-section">', bloc + '<section class="final-section">');
     else errors.push('index: bloc final introuvable pour les derniers articles');
   }

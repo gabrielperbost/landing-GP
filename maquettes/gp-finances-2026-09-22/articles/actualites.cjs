@@ -5,6 +5,7 @@
 module.exports = [
 {
   slug: 'loi-lemoine-bilan-2026-changer-assurance-pret',
+  kind: 'actualite',
   service: 'assurance-emprunteur',
   published: true,
   title: 'Loi Lemoine, quatre ans après : changer d’assurance de prêt est devenu courant, mais les banques freinent encore',
@@ -58,6 +59,7 @@ module.exports = [
 },
 {
   slug: 'plafond-per-2027-pass-48900',
+  kind: 'actualite',
   service: 'per',
   published: true,
   title: 'Plafond PER 2027 : les nouveaux montants avec un plafond de la Sécu à 48 900 €',
@@ -112,6 +114,7 @@ module.exports = [
 },
 {
   slug: 'fonds-euros-2026-hausse-taux-oat',
+  kind: 'actualite',
   service: 'assurance-vie',
   published: true,
   title: 'Fonds en euros : pourquoi leur rendement devrait progresser en 2026, et ce que la hausse des taux change pour vous',
@@ -167,6 +170,7 @@ module.exports = [
 },
 {
   slug: 'arret-de-travail-limite-un-mois-prevoyance',
+  kind: 'actualite',
   service: 'prevoyance',
   published: true,
   title: 'Arrêts de travail limités à un mois depuis le 1er septembre 2026 : ce que ça change pour vos indemnités et votre prévoyance',
@@ -214,6 +218,7 @@ module.exports = [
 },
 {
   slug: 'surendettement-hausse-2026-signaux-alerte',
+  kind: 'actualite',
   service: 'regroupement-credits',
   published: true,
   title: 'Surendettement : +11 % de dossiers en 2026, les signaux qui doivent vous alerter avant',

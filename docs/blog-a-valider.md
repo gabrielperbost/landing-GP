@@ -103,3 +103,37 @@ L'article PER déjà publié (`per-impots-combien-economiser`) indiquait, après
 - Tous les chiffres (taux, plafonds, barèmes de hausse, OAT 10 ans, Livret A, indemnités journalières, surendettement) viennent du document fourni, avec sa propre source ; je ne les ai pas vérifiés de façon indépendante au-delà des recoupements arithmétiques (tous corrects : exemples de l'assurance de prêt, de la prévoyance et du regroupement de crédits recalculés et cohérents avec les chiffres donnés).
 - Les deux lots d'articles PER (ancien et nouveau) mentionnent chacun les tranches marginales d'imposition (30 %, 41 %) : cohérent entre eux.
 - Maillage interne : chaque nouvel article a été ajouté aux liens « À lire aussi » des 2 articles existants de sa catégorie, et renvoie lui-même vers ces 2 articles.
+
+## Dossier « Budget 2027 » et rubrique « Actualités » (21 décembre 2026) : publiés le 21 décembre 2026 à la demande de Gabriel
+
+État au 21 décembre 2026 : la loi de finances et la loi de financement de la Sécurité sociale pour 2027 ont été adoptées définitivement le 18 décembre 2026. Le Conseil constitutionnel a été saisi le 21 décembre 2026 : sa décision peut supprimer des articles ou en changer la numérotation. Chaque article le signale en tête.
+
+Textes utilisés : texte adopté n° 413 (loi de finances, lecture définitive) et texte adopté n° 412 (financement de la Sécurité sociale), sur le site de l'Assemblée nationale. La presse a servi à repérer les mesures. Les chiffres viennent des textes adoptés, et non de la presse, qui se contredisait sur plusieurs points (dons familiaux, indemnités journalières).
+
+**8 nouveaux articles** (publiés : `published: true`, fichier `articles/budget-2027.cjs`) :
+- `budget-2027-adopte-ce-qui-change-pour-vous` : synthèse, avec un lien vers chacun des 7 autres articles
+- `abattement-10-retraites-1000-euros-adopte-budget-2027` : abattement de 10 % des retraités plafonné à 1 000 € par foyer (art. 7)
+- `impot-2027-bareme-tranches-revenus-2026` : barème indexé, réduction pour frais de scolarité supprimée, indemnités de rupture
+- `don-familial-2027-70000-euros-taux-6-pourcent` : dons d'argent en 2027, exonération portée à 70 000 €, taux de 6 % (art. 9)
+- `assurance-vie-budget-2027-ce-qui-change` : abattement de 152 500 € inchangé, nouvelles conditions de l'article 16
+- `indemnites-journalieres-ald-accident-travail-imposables-2027` : imposition des indemnités journalières (ALD et accident du travail) et CSG
+- `ptz-2027-moins-de-35-ans-ancien-naissance` : PTZ prolongé jusqu'en 2030, logement ancien pour les moins de 35 ans, naissance
+- `comptes-inactifs-assurance-vie-oubliee-prelevement-40-ciclade` : prélèvement de 40 % sur les avoirs non réclamés (art. 79)
+
+**3 articles déjà publiés, mis à jour** (date passée au 21 décembre 2026) :
+- `assurance-vie-abattement-152500-100000-senat-budget-2027` : réécrit, la baisse à 100 000 € n'a pas été retenue
+- `abattement-10-retraites-plafond-1000-senat-budget-2027` : encadré « c'est adopté » et lien vers le nouvel article
+- `mutuelle-hausse-2027-comment-ne-pas-la-subir` : nouvelle section sur la loi de financement de la Sécurité sociale (contribution des complémentaires reconduite en 2027)
+
+Ces 3 articles renvoient vers les nouveaux : **ils doivent être publiés en même temps** (sinon le contrôle des liens du build échoue).
+
+**Rubrique « Actualités »** : nouvelle page `/actualites`, avec le dossier Budget 2027 en tête puis les autres actualités déjà publiées. Lien « Actualités » ajouté dans le menu (ordinateur et mobile). Les 12 articles d'actualité déjà publiés y sont rangés (champ `kind: 'actualite'`) ; ils restent aussi dans `/conseils`.
+
+**Points d'interprétation à vérifier avec vous :**
+1. Indemnités journalières ALD : le texte ne précise pas à partir de quels revenus l'impôt s'applique. L'article indique « probablement dès les revenus de 2026 » avec une réserve. La hausse de la CSG (6,2 % → 9,2 %) vaut, elle, pour les indemnités versées à partir du 1er janvier 2027.
+2. Frais de scolarité : suppression de la réduction appliquée, selon la règle habituelle, dès les revenus de 2026 (déclarés en 2027).
+3. Dons familiaux : l'ordre d'application entre l'exonération de 70 000 €, l'abattement de 100 000 € et le taux de 6 % est présenté selon notre lecture ; l'exemple chiffré le signale. Le sort des dons déjà faits dans les 15 dernières années n'est pas tranché.
+4. Indemnités de rupture : la mesure est rétroactive, c'est l'un des points soumis au Conseil constitutionnel.
+5. Conseil constitutionnel : après sa décision (attendue fin décembre 2026), relire les 8 articles (numéros d'articles, mesures censurées).
+
+**Tâche de veille quotidienne** : elle ne connaît pas encore la rubrique « Actualités ». Un article de veille publié sans `kind: 'actualite'` n'apparaîtra que dans `/conseils`. Elle pourrait aussi écrire un doublon sur le budget 2027.
