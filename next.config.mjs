@@ -89,6 +89,8 @@ const nextConfig = {
         // Rubrique Conseils (pages présentes seulement pour les articles publiés)
         { source: "/conseils", destination: "/site/pages/conseils.html" },
         { source: "/conseils/:slug", destination: "/site/pages/conseils/:slug.html" },
+        // Rubrique Actualités (page construite dès qu'un article publié est marqué kind:'actualite' ; les articles restent sous /conseils/…)
+        { source: "/actualites", destination: "/site/pages/actualites.html" },
         // Pages locales assurance emprunteur : même page « assurance emprunteur », contenu propre
         // à chaque ville. Le hub doit être déclaré AVANT la route dynamique :ville, sinon
         // "/assurance-emprunteur/hauts-de-seine" serait aussi capturé comme un slug de ville.
