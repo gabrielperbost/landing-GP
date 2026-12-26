@@ -117,13 +117,21 @@ module.exports = [
   kind: 'actualite',
   service: 'assurance-vie',
   published: true,
-  title: 'Fonds en euros : pourquoi leur rendement devrait progresser en 2026, et ce que la hausse des taux change pour vous',
-  seoTitle: 'Rendement fonds euros 2026 : quels taux attendre ?',
-  description: 'Rendement des fonds en euros 2026 : environ 2,9 % attendu, contre 2,6 % pour 2025, porté par la hausse de l’OAT à plus de 5 %. Ce que cela change pour votre assurance-vie et vos arbitrages.',
-  readMinutes: 7,
-  updated: '2026-11-13',
-  intro: 'Le 21 octobre 2026, l’État français a emprunté à 10 ans au-dessus de 5 %, une première depuis juillet 2002. Une mauvaise nouvelle pour les finances publiques et pour les emprunteurs, mais pas forcément pour les épargnants : les fonds en euros de l’assurance-vie placent l’essentiel de leur argent en obligations. Voici ce que cela change, et ce que cela ne change pas.',
+  title: 'Rendement des fonds en euros 2026 : premiers taux annoncés, et ce que la hausse des taux change pour vous',
+  seoTitle: 'Taux fonds euros 2026 : premiers rendements annoncés',
+  description: 'Taux des fonds en euros 2026 : la MACSF annonce 3,40 %, premier taux connu. Moyenne attendue : environ 2,9 %, contre 2,6 % pour 2025. Ce qui change pour vous.',
+  readMinutes: 8,
+  updated: '2026-12-26',
+  intro: 'Les premiers taux 2026 des fonds en euros commencent à tomber : la MACSF a annoncé 3,40 % le 18 décembre, et la plupart des assureurs publieront les leurs en janvier 2027. Ils profitent de la remontée des taux : le 21 octobre 2026, l’État français a emprunté à 10 ans au-dessus de 5 %, une première depuis juillet 2002. Une mauvaise nouvelle pour les finances publiques et pour les emprunteurs, mais pas forcément pour les épargnants : les fonds en euros de l’assurance-vie placent l’essentiel de leur argent en obligations. Voici ce que cela change, et ce que cela ne change pas.',
   sections: [
+    { h2: 'Premier taux 2026 annoncé : 3,40 % à la MACSF', html: `
+<p>Le 18 décembre 2026, la MACSF, mutuelle d’assurance des professionnels de santé, a été la première à annoncer le rendement 2026 de son fonds en euros : <strong>3,40 %</strong>, net des frais de gestion et avant prélèvements sociaux et impôt.</p>
+<ul>
+<li><strong>RES Multisupport</strong> (assurance-vie) : 3,40 % pour 2026, contre 3,15 % pour 2025, soit 0,25 point de plus ;</li>
+<li><strong>RES Retraite</strong> (plan d’épargne retraite) : 3,40 % pour 2026.</li>
+</ul>
+<p>Selon la mutuelle, c’est sa meilleure performance depuis 13 ans.</p>
+<div class="art-callout"><strong>À relativiser :</strong> un seul assureur a publié son taux à ce jour. La moyenne du marché est attendue autour de 2,9 %, et la plupart des annonces arriveront en janvier 2027. Je compléterai cet article au fil des annonces.</div>` },
     { h2: 'Ce qui s’est passé sur les taux', html: `
 <p>L’OAT à 10 ans, l’obligation de référence de l’État français, est passée de 3,40 % début octobre 2025 à 4,90 % début octobre 2026, puis a franchi 5 % le 21 octobre, avec un pic à 5,14 % en séance le lendemain. Elle est revenue autour de 4,9 % début novembre. L’écart avec l’Allemagne, qui emprunte moins cher, a atteint son plus haut niveau depuis 2011 : les marchés demandent une prime plus élevée pour prêter à la France, sur fond d’inquiétudes budgétaires.</p>
 <p>Conséquence visible : les taux des crédits immobiliers remontent. Conséquence moins connue : les nouvelles obligations rapportent davantage aux investisseurs, dont les assureurs.</p>` },
@@ -134,7 +142,7 @@ module.exports = [
 <li><strong>Le capital reste garanti</strong> : la baisse de valeur des anciennes obligations, quand les taux montent, ne se répercute pas sur votre épargne en euros.</li>
 </ul>
 <p>Le cabinet d’études Facts &amp; Figures anticipe ainsi un rendement moyen des fonds en euros d’environ <strong>2,9 % au titre de 2026</strong>, contre environ 2,6 % pour 2025, avec des bonus nettement plus élevés sur certains contrats.</p>
-<div class="art-callout"><strong>À noter :</strong> les taux réellement servis pour 2026 ne seront connus qu’en janvier 2027. Les chiffres qui circulent aujourd’hui sont des estimations.</div>` },
+<div class="art-callout"><strong>À noter :</strong> la plupart des assureurs publieront leurs taux 2026 en janvier 2027. La moyenne d’environ 2,9 % reste une estimation.</div>` },
     { h2: 'Attention aux bonus sous conditions', html: `
 <div class="art-callout"><strong>Décembre 2026 :</strong> les offres de fin d’année et la mise en garde de l’ACPR du 3 décembre sont détaillées dans notre article <a href="conseil-fonds-euros-bonus-fin-annee-2026-vigilance-acpr.html">Fonds en euros boostés : les bonus de fin d’année 2026</a>.</div>
 <p>Pour attirer l’épargne, de nombreux assureurs proposent un <strong>taux boosté</strong> : par exemple un demi-point ou un point de plus, à condition de placer une part minimale, souvent 30 à 50 %, en unités de compte, ou de faire un versement avant une date donnée.</p>
@@ -154,13 +162,14 @@ module.exports = [
 </ul>` }
   ],
   faq: [
-    { q: 'Quel sera le rendement des fonds en euros en 2026 ?', a: 'Il ne sera connu qu’en janvier 2027. Les estimations, comme celle de Facts & Figures, tablent sur environ 2,9 % en moyenne, contre environ 2,6 % pour 2025.' },
+    { q: 'Quel sera le rendement des fonds en euros en 2026 ?', a: 'La plupart des taux seront publiés en janvier 2027. Le premier annoncé est celui de la MACSF, 3,40 %, le 18 décembre 2026. Les estimations, comme celle de Facts & Figures, tablent sur environ 2,9 % en moyenne, contre environ 2,6 % pour 2025.' },
     { q: 'La hausse des taux fait-elle baisser mon fonds en euros ?', a: 'Non. Le capital investi en euros est garanti : la baisse de valeur des anciennes obligations ne se répercute pas sur votre épargne. La hausse des taux améliore au contraire, progressivement, le rendement futur.' },
     { q: 'Faut-il changer de contrat d’assurance-vie pour un meilleur taux ?', a: 'Rarement. Fermer un contrat de plus de 8 ans fait perdre son antériorité fiscale. Mieux vaut comparer frais et rendement, et utiliser si besoin un nouveau contrat pour les nouveaux versements.' },
     { q: 'Qu’est-ce que l’OAT 10 ans ?', a: 'C’est le taux auquel l’État français emprunte sur 10 ans. Il sert de référence pour de nombreux taux, dont ceux des crédits immobiliers et le rendement des nouvelles obligations achetées par les assureurs.' }
   ],
   cta: { kind: 'call', project: 'Assurance-Vie', label: 'Faire analyser mon contrat', text: 'J’analyse votre contrat actuel, son rendement, ses frais et sa répartition, et je vous dis s’il mérite d’être complété ou réorganisé.' },
   sources: [
+    { label: 'MACSF : rendement 2026 de 3,40 % pour le fonds en euros (communiqué du 18 décembre 2026)', url: 'https://www.macsf.fr/groupe/toutes-nos-actualites/macsf-performance-fonds-euros-2026' },
     { label: 'L’Argus de l’assurance : le rendement du fonds euros pourrait nettement progresser au titre de 2026, selon Facts & Figures', url: 'https://www.argusdelassurance.com/epargne/assurance-vie-la-collecte-sannonce-exceptionnelle-et-le-rendement-du-fonds-euros-pourrait-nettement-progresser-au-titre-de-lannee-2026-selon-facts-figures.H43VF4FECJG5NAPUQQNDWJYBSU.html' },
     { label: 'Boursorama : pourquoi le rendement des fonds euros devrait grimper en 2026', url: 'https://www.boursorama.com/epargne/assurance-vie/actualites/assurance-vie-pourquoi-le-rendement-des-fonds-euros-devrait-grimper-en-2026-63ab24e574e78d74af7db5189c8f5341' },
     { label: 'iFRAP : peur sur la dette négociable française ? (octobre 2026)', url: 'https://www.ifrap.org/budget-et-fiscalite/peur-sur-la-dette-negociable-francaise' },

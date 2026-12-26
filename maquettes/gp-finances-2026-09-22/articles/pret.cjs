@@ -121,15 +121,38 @@ module.exports = [
   service: 'assurance-emprunteur',
   published: true,
   title: 'Assurance emprunteur : les taux remontent, votre assurance de prêt peut compenser',
-  seoTitle: 'Taux immobilier en hausse : l’assurance de prêt compense',
-  description: 'Taux de crédit immobilier proches de 4 % sur 25 ans en décembre 2026, nouvelle décision de la BCE attendue le 17 décembre : changer d’assurance emprunteur reste un levier simple pour alléger la facture.',
-  readMinutes: 6,
-  updated: '2026-12-07',
-  intro: 'Les taux de crédit immobilier ont nettement augmenté depuis la rentrée 2026 et approchent 4 % sur 25 ans en décembre. Pour ceux qui ont déjà un prêt, il existe pourtant un levier simple pour alléger la facture, et beaucoup l’ignorent encore : changer d’assurance emprunteur.',
+  seoTitle: 'Hausse des taux de la BCE : ce qui change pour votre prêt',
+  description: 'La BCE a relevé son taux de dépôt à 2,75 % le 23 décembre 2026. Prêt en cours, futur achat : ce qui change, et comment l’assurance de prêt peut compenser.',
+  readMinutes: 7,
+  updated: '2026-12-26',
+  intro: 'La Banque centrale européenne a relevé ses taux le 17 décembre 2026, pour la troisième fois de l’année : son taux de dépôt est passé à 2,75 % le 23 décembre. Les taux de crédit immobilier, déjà proches de 4 % sur 25 ans, devraient rester orientés à la hausse début 2027. Pour ceux qui ont déjà un prêt, il existe pourtant un levier simple pour alléger la facture, et beaucoup l’ignorent encore : changer d’assurance emprunteur.',
   sections: [
+    { h2: 'Le 17 décembre, la BCE a relevé ses taux à 2,75 %', html: `
+<p>Le Conseil des gouverneurs de la Banque centrale européenne a décidé le 17 décembre 2026 d’augmenter ses trois taux directeurs de 0,25 point. Les nouveaux taux s’appliquent depuis le <strong>23 décembre 2026</strong>.</p>
+<table class="local-table local-table-small"><thead><tr><th>Taux directeur de la BCE</th><th>Avant</th><th>Depuis le 23 décembre 2026</th></tr></thead><tbody>
+<tr><td>Facilité de dépôt</td><td>2,50&nbsp;%</td><td><strong>2,75&nbsp;%</strong></td></tr>
+<tr><td>Opérations principales de refinancement</td><td>2,65&nbsp;%</td><td><strong>2,90&nbsp;%</strong></td></tr>
+<tr><td>Facilité de prêt marginal</td><td>2,90&nbsp;%</td><td><strong>3,15&nbsp;%</strong></td></tr>
+</tbody></table>
+<p>C’est la troisième hausse de l’année, après celles de juin et de septembre. La BCE l’explique par le choc sur les prix de l’énergie, commencé en mars, qui dure plus longtemps que prévu : ses services prévoient désormais une inflation moyenne de 3,1 % en 2026 comme en 2027. Elle ne s’engage sur aucune trajectoire et décidera « réunion par réunion ».</p>` },
+    { h2: 'Ce que la hausse change pour vous', html: `
+<ul>
+<li><strong>Vous avez un prêt immobilier à taux fixe</strong>, comme la grande majorité des emprunteurs en France : rien ne change. Votre taux et votre mensualité sont fixés par le contrat jusqu’à la fin du prêt.</li>
+<li><strong>Vous avez un prêt à taux variable ou révisable</strong> : il est le plus souvent indexé sur l’Euribor, qui suit les taux de la BCE. Votre taux peut augmenter à la prochaine révision, dans la limite du plafond prévu par votre contrat s’il en a un.</li>
+<li><strong>Vous préparez un achat</strong> : les banques se financent plus cher, et les taux de crédit immobilier devraient rester orientés à la hausse début 2027. Chaque dixième de point compte, sur la mensualité comme sur la somme que vous pourrez emprunter.</li>
+</ul>
+<div class="art-callout"><strong>À surveiller :</strong> les nouveaux taux d’usure, applicables au 1er janvier 2027, doivent être publiés au Journal officiel d’ici la fin décembre. Le taux d’usure plafonne le TAEG de votre prêt, assurance emprunteur comprise : une assurance moins chère peut aider un dossier à rester sous ce plafond.</div>` },
+    { h2: 'Exemple : 0,25 point de plus, et comment le compenser', html: `
+<p>Prenons un emprunt de 200 000 euros sur 20 ans. <em>Exemple illustratif, calculé hors assurance.</em></p>
+<table class="local-table local-table-small"><thead><tr><th>Taux du crédit</th><th>Mensualité hors assurance</th></tr></thead><tbody>
+<tr><td>3,50 %</td><td>1 160 €</td></tr>
+<tr><td>3,75 %</td><td>1 186 €</td></tr>
+<tr><td><strong>Écart</strong></td><td><strong>+26 € par mois, soit environ 6 200 € sur 20 ans</strong></td></tr>
+</tbody></table>
+<p>Sur le même prêt, passer d’une assurance à 0,30 % à une assurance à 0,10 % du capital initial fait économiser environ 33 € par mois, soit 400 € par an. Pour un emprunteur jeune et en bonne santé, changer d’assurance peut donc compenser à lui seul une hausse de 0,25 point du taux du crédit.</p>` },
     { h2: 'Décembre 2026 : bientôt 4 % sur 25 ans', html: `
 <p>La hausse s’est poursuivie tout l’automne. Début décembre 2026, le taux moyen obtenu atteint <strong>3,78 % sur 20 ans et 3,88 % sur 25 ans</strong> selon le baromètre CAFPI, et 3,80 % et 3,91 % selon Pretto. Pour les emprunteurs aux revenus plus modestes, il dépasse déjà 4 % sur 25 ans chez certains courtiers.</p>
-<p>La Banque centrale européenne a relevé son taux de dépôt deux fois en 2026, en juin puis en septembre, à 2,50 %. Elle se réunit les 16 et 17 décembre, et une nouvelle hausse, à 2,75 %, est largement attendue. Si elle se confirme, les taux de crédit devraient continuer de monter début 2027.</p>` },
+<p>La Banque centrale européenne avait déjà relevé son taux de dépôt deux fois en 2026, en juin puis en septembre, à 2,50 %, avant la nouvelle hausse du 17 décembre.</p>` },
     { h2: 'Une rentrée marquée par la hausse des taux', html: `
 <p>En octobre 2026, le taux moyen d’un crédit immobilier atteint <strong>3,66 % sur 20 ans</strong>, contre 3,17 % au premier trimestre, selon le baromètre Pretto. Sur 25 ans, il passe à 3,75 %.</p>
 <p>La cause principale : le taux auquel l’État français emprunte sur 10 ans a bondi d’environ un point en trois mois, jusqu’à 4,94 % le 1er octobre, son plus haut niveau depuis 2002. Les banques répercutent cette hausse sur leurs offres. Pour les nouveaux acheteurs, chaque dixième de point compte.</p>` },
@@ -164,6 +187,8 @@ module.exports = [
 </ul>` }
   ],
   faq: [
+    { q: 'La hausse des taux de la BCE augmente-t-elle ma mensualité de prêt immobilier ?', a: 'Pas si votre prêt est à taux fixe, ce qui est le cas de la grande majorité des prêts immobiliers en France : votre taux est fixé jusqu’à la fin du contrat. Un prêt à taux variable ou révisable peut en revanche augmenter à sa prochaine révision, dans la limite du plafond prévu au contrat.' },
+    { q: 'Quel est le taux de dépôt de la BCE depuis le 23 décembre 2026 ?', a: '2,75 %. La BCE a relevé ses trois taux directeurs de 0,25 point le 17 décembre 2026 : 2,75 % pour la facilité de dépôt, 2,90 % pour les opérations principales de refinancement et 3,15 % pour la facilité de prêt marginal, à compter du 23 décembre.' },
     { q: 'La hausse des taux de crédit change-t-elle le taux de mon assurance de prêt ?', a: 'Non, ce sont deux taux indépendants. Le taux de votre crédit immobilier ne bouge pas quand vous changez d’assurance emprunteur : seul le coût de l’assurance est mis à jour par avenant.' },
     { q: 'Les banques respectent-elles le délai de 10 jours ?', a: 'Pas toujours. En octobre 2025, la DGCCRF a sanctionné quatre banques pour non-respect de ce délai, pour près de 900 000 euros d’amendes au total.' },
     { q: 'Combien puis-je économiser en changeant d’assurance ?', a: 'Cela dépend de votre profil, mais l’écart est souvent important : sur un prêt de 250 000 € sur 20 ans, passer de 0,30 % à 0,10 % représente environ 10 000 € sur la durée du prêt.' },
@@ -171,6 +196,7 @@ module.exports = [
   ],
   cta: { kind: 'simulator', href: '/assurance-emprunteur#simuler-assurance', label: 'Estimer mon économie', text: 'Estimez en 2 minutes ce que vous pourriez économiser avec notre simulateur, ou prenez rendez-vous : je m’occupe de toutes les démarches, y compris auprès de votre banque.' },
   sources: [
+    { label: 'BCE : décisions de politique monétaire du 17 décembre 2026 (communiqué publié par la Banque de France)', url: 'https://www.banque-france.fr/fr/communiques-de-presse/decisions-de-politique-monetaire-29' },
     { label: 'CAFPI : les taux de crédit immobilier en décembre 2026', url: 'https://www.cafpi.fr/credit-immobilier/barometre-taux/actualites-taux/analyse-taux-credit-immobilier-decembre-2026' },
     { label: 'Pretto : analyse des taux immobiliers, décembre 2026', url: 'https://www.pretto.fr/taux-immobilier/historique-taux-immobilier/2026/analyse-taux-immobilier-decembre-2026/' },
     { label: 'Pretto : analyse des taux immobiliers, octobre 2026', url: 'https://www.pretto.fr/taux-immobilier/historique-taux-immobilier/2026/analyse-taux-immobilier-octobre-2026/' },
